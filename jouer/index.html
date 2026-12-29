@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#88b94b"><meta name="apple-mobile-web-app-capable" content="yes"><title>Idle Farmer · Domaines v4.02</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#88b94b"><meta name="apple-mobile-web-app-capable" content="yes"><title>Idle Farmer · Domaines v4.03</title>
 <style id="prix392">
 @layer prix392{
 html body :is(if-n392,if-l392){pointer-events:none}
@@ -2623,20 +2623,6 @@ body.pfWalking .v32bGemPill:hover,body.pfWalking .v32bGemPill:active{opacity:.98
  box-shadow:0 3px 10px #0004;font:13px var(--display);z-index:5;pointer-events:auto
 }
 .v32bVisitBanner button{min-height:28px;padding:3px 9px;font-size:12px;border-radius:12px}
-.v32bAdOffer{
- position:fixed;inset:0;background:#1e140a88;display:grid;place-items:center;z-index:20;
- backdrop-filter:blur(4px);padding:16px
-}
-.v32bAdOfferBox{
- background:linear-gradient(180deg,#fffef6,#fff0c2);border:3px solid #fff;
- border-radius:24px;padding:18px 16px;max-width:330px;width:100%;text-align:center;
- box-shadow:0 10px 30px #0006;display:grid;gap:10px
-}
-.v32bAdOfferBox h3{margin:0;font:20px var(--display);color:#3a220a}
-.v32bAdOfferBox p{margin:0;font-size:13.5px;color:#6e471a;line-height:1.35}
-
-
-
 /* ==================== v3.3 FINAL APP STORE POLISH ==================== */
 
 /* 1. ALL MODALS 100% OPAQUE (even in immersive 1st-person mode!) */
@@ -8315,7 +8301,7 @@ function sampleFarm(){
 }
 
 const profil334=(new URLSearchParams(location.search).get('ferme')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,32);
-const KEY='ferme.iso.3D.10'+(profil334?(['secours','incident394','import394','avantcompte','v402new'].includes(profil334)?'.profil.':'.')+profil334:''),goods={bois:['Bois',14],ble:['Blé',24],mais:['Maïs',29],paille:['Paille',14],foin:['Foin',29],balle:['Enrubannage',39],lait:['Lait',19],laine:['Laine',36],oeuf:['Œuf',9],fumier:['Fumier',8],ensilage:['Ensilage',21],farine:['Farine',49],fromage:['Fromage',88],pain:['Pain',81],planche:['Planche',39],miel:['Miel',26],pomme:['Pomme',11]};
+const KEY='ferme.iso.3D.10'+(profil334?(['secours','incident394','import394','avantcompte','v402new','v403new'].includes(profil334)?'.profil.':'.')+profil334:''),goods={bois:['Bois',14],ble:['Blé',24],mais:['Maïs',29],paille:['Paille',14],foin:['Foin',29],balle:['Enrubannage',39],lait:['Lait',19],laine:['Laine',36],oeuf:['Œuf',9],fumier:['Fumier',8],ensilage:['Ensilage',21],farine:['Farine',49],fromage:['Fromage',88],pain:['Pain',81],planche:['Planche',39],miel:['Miel',26],pomme:['Pomme',11]};
 /* 3.94 · Courbe des prochains travaux. Les échéances en cours restent inchangées. */
 const Eco368=(()=>{
  const COUT=[0,2300,6500,25000,85000,185000,380000,600000,790000,960000],TEMPS=[0,90,370,900,1650,2850,4000,5150,6150,7200],BOIS=[0,0,0,12,20,30,45,60,80,100];
@@ -11244,8 +11230,8 @@ const Defriche382=(()=>{
    const retour=route(f,cible,null,.18,open);if(retour&&retour.length<25){state.foot=retour;break}
   }
  }
- const offert=()=>vNoAds()||adfree331()||pass331();
- const video=()=>offert()?'Gratuit · Sans pub':'Gratuit · Pub vidéo';
+ const offert=bonusSansVideo403;
+ const video=()=>offert()?(sansPubIOS403()?'Gratuit · Sans pub':'Gratuit'):'Gratuit · Pub vidéo';
  let enCours=false;
  async function obtenir(k,pub){
   if(enCours||!cles.includes(k)||!autorise()||vBusy)return false;
@@ -11515,7 +11501,7 @@ const coffre394=(()=>{
    const p=JSON.parse(piece);let v=0;try{v=JSON.parse(dernier)?.rev394||0}catch{corrompu=true}verifier(p.version===v);
    state=decoder(p.raw);importation=true;reprise402=p.compte402||null;if(p.repli)corrompu=true;return
   }catch{avis.push('Import ignoré. La copie de départ a été conservée.')}
-  const keys=[KEY,secours];if(!profil334&&!KEY.endsWith('.v402new'))for(let i=9;i>0;i--)keys.push('ferme.iso.3D.'+i);
+  const keys=[KEY,secours];if(!profil334&&!KEY.endsWith('.v403new'))for(let i=9;i>0;i--)keys.push('ferme.iso.3D.'+i);
   for(const k of keys){
    const raw=k===KEY?dernier:lire(k);if(raw==null)continue;
    try{
@@ -13780,7 +13766,7 @@ function driveTruck(dt){
  while(v&&dt>.000001){
  if(v.wait>0){let s=Math.min(v.wait,dt);v.wait-=s;dt-=s;continue}
  if(!v.legs.length){
- if(v.paid){state.ship=null;if(following){following=false;cameraTo(objs()[0],stateZoom())}if(!offline)void vInterstitial();break}
+ if(v.paid){state.ship=null;if(following){following=false;cameraTo(objs()[0],stateZoom())}break}
  if(!v.unloading){v.unloading=true;v.wait=1.1;continue}
  state.money+=v.coins;vEvent('delivery',false,v);if(v.neighbour!=null){state.favours??=[0,0,0];state.favours[v.neighbour]++}if(v.contract)state.orders++;state.trips=(state.trips||0)+1;window.Defis370?.compter('livrer',1);
  v.paid=true;v.unloading=false;v.legs=v.back;v.back=[];v.wait=.29;
@@ -22189,7 +22175,7 @@ function siteMessage(o){
 }
 function siteCard(o){
  let s=o.site;
- return '<div class="buildingCard"><div class="portrait"><div class="preview">'+miniature(o.t,o.paint,null,{...o,lv:lvl(o)+Number(s.kind==='level')})+'<span>Niv. '+(lvl(o)+Number(s.kind==='level'))+'</span></div></div><div class="desk"><div class="boost plus"><b>'+icon('build')+' '+siteMessage(o)+'</b><small>'+siteLabels[s.kind]+' · '+v32bFmtTime(timeLeft(o))+'</small>'+meter(sitePercent(o),1)+'</div>'+btn('v32bSpeedSite:gem','Accélérer · '+prix359(timeLeft(o)),'yellow'+prixCourt391(0,prixGemmes359(timeLeft(o))))+' '+btn('v32bSpeedSite:ad','-15 min (Pub)','green')+btn('close','Voir le chantier','','home')+'</div></div>'
+ return '<div class="buildingCard"><div class="portrait"><div class="preview">'+miniature(o.t,o.paint,null,{...o,lv:lvl(o)+Number(s.kind==='level')})+'<span>Niv. '+(lvl(o)+Number(s.kind==='level'))+'</span></div></div><div class="desk"><div class="boost plus"><b>'+icon('build')+' '+siteMessage(o)+'</b><small>'+siteLabels[s.kind]+' · '+v32bFmtTime(timeLeft(o))+'</small>'+meter(sitePercent(o),1)+'</div>'+btn('v32bSpeedSite:gem','Accélérer · '+prix359(timeLeft(o)),'yellow'+prixCourt391(0,prixGemmes359(timeLeft(o))))+' '+btn('v32bSpeedSite:ad','-15 min','green')+btn('close','Voir le chantier','','home')+'</div></div>'
 }
 // Les deux artisans partagent la même horloge que le chantier. Tout mouvement est
 // déduit de sa date de début pour retrouver exactement la pose après une reprise.
@@ -24683,8 +24669,6 @@ paths.snow='<g stroke="#4099d5" stroke-width="2.1"><path d="M12 2v20M3.3 7l17.4 
 // Erreurs et annulations : {requestId,ok:false,error:'cancelled'}. Le conteneur
 // peut définir window.IdleFarmerConfig avant le chargement du document.
 // adMob.showRewarded {placement} -> {rewarded:true} UNIQUEMENT après récompense.
-// adMob.showInterstitial {placement,minIntervalMs} -> {shown:true} à la fermeture.
-// Le conteneur vérifie aussi le délai et les droits au moment de présenter.
 // iap.entitlements, iap.restore et iap.purchase {productId,seasonId} renvoient
 // {verified:true,entitlements:{noAds:boolean,premiumSeason:'YYYY-MM'|null,speed3:boolean},
 // prices:{[productId]:'prix localisé'}} après contrôle des transactions StoreKit.
@@ -24694,6 +24678,10 @@ paths.snow='<g stroke="#4099d5" stroke-width="2.1"><path d="M12 2v20M3.3 7l17.4 
 // avec placement 'speed3' donne 5 minutes réelles après rewarded:true.
 // Le Premium vaut pour le mois civil indiqué. Les identifiants sont configurables.
 const vConfig=window.IdleFarmerConfig||{},vPending=new Map();
+// 4.03 · Seule l'offre Sans pub dépend de la présence du pont iOS.
+// Le catalogue des reçus reste complet, y compris pour les anciens achats web.
+const sansPubIOS403=()=>!!window.webkit?.messageHandlers;
+const offreVisible403=k=>k!=='noAds'||sansPubIOS403();
 const vHas=name=>typeof window.webkit?.messageHandlers?.[name]?.postMessage==='function';
 const vNative=()=>!!vConfig.native||['gameCenter','iap','adMob','invitations','haptics'].some(vHas)||
  (/AppleWebKit/.test(navigator.userAgent)&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/(Safari|CriOS|FxiOS|EdgiOS)/.test(navigator.userAgent)&&!navigator.standalone);
@@ -24724,8 +24712,8 @@ function vPost(name,action,payload={},timeout=15000){
   }catch(e){fail(e)}
  })
 }
-window.IdleFarmer=Object.assign(window.IdleFarmer||{},{receive:vReceive,version:2,build:'4.02'});
-const vStoreKey='ferme.domaines.achats.2.',vAdClockKey='ferme.domaines.inter.2',vAdGap=420000;
+window.IdleFarmer=Object.assign(window.IdleFarmer||{},{receive:vReceive,version:2,build:'4.03'});
+const vStoreKey='ferme.domaines.achats.2.';
 function vRead(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function vWrite(key,v){try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}}
 // Les portefeuilles web sont isolés par ferme, y compris le profil « Nouvelle Partie ».
@@ -24950,17 +24938,17 @@ function offrePass397(premium){
  }
 }
 
-function vRepaintStore(){actualiserOffre401();if(['vPass','vShop','menu','qSpeed'].includes(mode))panel(mode,true);ui()}
+function vRepaintStore(){if(['vPass','vShop','menu','qSpeed'].includes(mode))panel(mode,true);ui()}
 // Les démos ne sont jamais confondues avec les droits de l'application iOS.
-function vDemo(title,desc,yes,seconds=0,inter=false){
+function vDemo(title,desc,yes,seconds=0){
  return new Promise(resolve=>{
   let d=document.createElement('dialog');d.className='vdemo';
-  d.innerHTML='<small>Simulation navigateur</small>'+icon(inter?'tractor':seconds?'wheat':'rosette')+'<b>'+title+'</b><p>'+desc+'</p><div class="vline">'+(inter?'':'<button>Annuler</button>')+'<button class="green">'+yes+'</button></div>';
+  d.innerHTML='<small>Simulation navigateur</small>'+icon(seconds?'wheat':'rosette')+'<b>'+title+'</b><p>'+desc+'</p><div class="vline"><button>Annuler</button><button class="green">'+yes+'</button></div>';
   document.body.append(d);
   let yesBtn=d.querySelector('.green'),timer,end=performance.now()+seconds*1000;
   let finish=ok=>{clearInterval(timer);if(d.open)d.close();Mouvement386.dialogue(d,d,()=>d.remove());resolve(ok)};
   d.addEventListener('cancel',e=>{e.preventDefault();finish(false)});
-  if(!inter)d.querySelector('button').onclick=()=>finish(false);
+  d.querySelector('button').onclick=()=>finish(false);
   yesBtn.onclick=()=>finish(true);
   if(seconds){
    yesBtn.disabled=true;yesBtn.textContent=seconds+' s';
@@ -24992,7 +24980,6 @@ const Web401=(()=>{
  function rafraichir(){
   if(!vWebShop()||window.Ferme398?.active||!coffre394.pret)return;
   vRepaintStore();
-  if(adfree331())document.getElementById('v32bAdOffer')?.remove();
   const b=boutique();
   if(b?.visible)b.actualiserAchats401?.()
  }
@@ -25106,6 +25093,7 @@ const Web401=(()=>{
   try{l.promise=charger(ferme,id,sid);return await l.promise}finally{if(lecture===l)lecture=null}
  }
  async function achat(k){
+  if(k==='noAds')return; // Aucun nouveau paiement Stripe pour ce produit.
   if(window.Ferme398?.active){toast('Achats sur « Ma ferme »');return}
   if(occupe||parti||vBusy)return;
   if(!disponible()){message(navigator.onLine===false?'Connexion requise pour acheter':'Retourne sur ta ferme pour gérer tes achats');return}
@@ -25209,6 +25197,7 @@ const Web401=(()=>{
  return {achat,demarrer,actualiser,disponible,recu:tx=>recus.delete(tx),get occupe(){return occupe||parti}}
 })();
 async function vPurchase(kind){
+ if(!offreVisible403(kind))return;
  if(vWebShop())return Web401.achat(kind);
  if(window.Ferme398?.active){toast('Achats App Store sur « Ma ferme »');return}
  if(kind==='pass'&&state.passSaison&&state.passSaison!==vSeasonID()){toast('Vérifie la date de ton appareil');return}
@@ -25242,7 +25231,7 @@ async function vPurchase(kind){
   else if(coins){if(!added)toast('Aucun nouveau crédit');else Effets363.achat(kind[0]==='g'?'gemme':'or',V327.current()?.origine?.(kind),1.4)}
   else if(!bIsPaid(kind))toast('Validation en attente');
   else{
-   const detail={pass:'Sans pub inclus',noAds:'Interstitielles supprimées',speed3:'Turbo permanent',legendary:'Casier · Bestiaire · Matériel',x2:'Gains permanents',x5:'Gains permanents'};
+   const detail={pass:sansPubIOS403()?'Bonus sans vidéo':'50 récompenses Or',noAds:'Bonus sans vidéo',speed3:'Turbo permanent',legendary:'Casier · Bestiaire · Matériel',x2:'Gains permanents',x5:'Gains permanents'};
    Effets363.achat(kind==='legendary'?'or':'fete',V327.current()?.origine?.(kind),1.4);
    if(!V327.current()?.visible)newPrize(bShopCatalog[kind][0],icon(kind==='speed3'?'qFlash':kind==='x2'||kind==='x5'?'bag':'rosette'),detail[kind]);
    if(kind==='legendary'){sonCash(bShopCatalog.legendary[2]);if(mode)vHeaderBalance()}
@@ -25252,8 +25241,11 @@ async function vPurchase(kind){
 }
 function vsIDForDemo(){return 'test.'+Date.now().toString(36)+'.'+Math.random().toString(36).slice(2)}
 
+// Les boutons de récompense gardent chacun leur coût, leur limite et leur validation.
+function bonusSansVideo403(){return vNoAds()||adfree331()||pass331()}
 async function vAd(placement){
  if(vBusy||estateTrial){toast(estateTrial?'Indisponible en visite':'Demande en cours');return false}
+ if(bonusSansVideo403())return true;
  vBusy=true;
  try{
   if(vHas('adMob')){
@@ -25266,39 +25258,6 @@ async function vAd(placement){
  }catch(e){toast(e.message==='cancelled'?'Vidéo annulée':'Vidéo indisponible');return false}
  finally{vBusy=false}
 }
-// Première pause au plus tôt dix minutes après le premier lancement. Le
-// verrou est indépendant de la sauvegarde, y compris après un import.
-let vLastInter=Date.now(),vClockOK=false;
-function vClockInit(){
- if(estateTrial)return;
- const stored=vRead(vAdClockKey);
- if(Number.isSafeInteger(stored)&&stored>0){vLastInter=stored;vClockOK=true}
- else vClockOK=vWrite(vAdClockKey,vLastInter)
-}
-function vReserveInter(){
- const time=Date.now(),other=vRead(vAdClockKey);
- if(!Number.isSafeInteger(other)||time-Math.max(vLastInter,other)<vAdGap)return false;
- vLastInter=time;return vWrite(vAdClockKey,time)&&vRead(vAdClockKey)===time
-}
-async function vInterstitial(){
- if(pfActive()||!vClockOK||Date.now()-vLastInter<vAdGap||vBusy||vNoAds()||!vChecked||estateTrial)return;
- async function attempt(){
-  if(!vChecked||vNoAds()||vBusy||mode||draft||paint||state.task||document.hidden||!state.introTutoDone||Pas359.actif()||fingers.size||deliveryShot)return;
-  let rights=vRights(vRead(vReceiptKey()));
-  if(state.v32bNoAds||pass331()||rights.noAds||rights.premiumSeason===vSeasonID()||!vReserveInter())return;
-  vBusy=true;
-  try{
-   if(vHas('adMob'))await vPost('adMob','showInterstitial',{placement:'deliveryReturn',minIntervalMs:vAdGap},120000);
-   else if(!vNative()){await vDemo('Petite pause','Interstitielle simulée','Continuer',0,true);v32bShowNoAdsOffer()}
-  }catch{}finally{
-   vBusy=false;vLastInter=Math.max(vLastInter,Date.now());vClockOK=vWrite(vAdClockKey,vLastInter)
-  }
- }
- if(navigator.locks?.request){
-  try{await navigator.locks.request(vAdClockKey,{ifAvailable:true},lock=>lock?attempt():undefined)}catch{}
- }else await attempt()
-}
-
 // Les niveaux de domaine sont indépendants de state.level (moteur du tracteur).
 function vDay(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function vSeasonID(){return vDay().slice(0,7)}
@@ -25605,7 +25564,7 @@ function vPassPage(){
  const prev=vTiers[current-1]?.[0]||0,done=current===vTiers.length;
  const percent=done?100:Math.max(0,100*(s.points-prev)/(n-prev));
  const hero='<div class="festBanner"><span class="festAward">'+icon('rosette')+'</span><div class="festData"><b>'+vSeasonName()+'</b><span>'+vSeasonEnd()+'</span><div class="festMeter"><i style="width:'+percent+'%"></i><strong>'+fmt(s.points)+(done?'':' / '+fmt(n))+' pts</strong></div></div></div>';
- const earn='<div class="festEarn">'+[['wheat','+20'],['truck','+10'],['book','+30/35']].map(([a,t])=>'<span>'+icon(a)+t+'</span>').join('')+btn('vShop',premium?'Sans pub':'Premium','yellow',premium?'ok':'rosette')+'</div>';
+ const earn='<div class="festEarn">'+[['wheat','+20'],['truck','+10'],['book','+30/35']].map(([a,t])=>'<span>'+icon(a)+t+'</span>').join('')+btn('vShop',premium?'Actif':'Premium','yellow',premium?'ok':'rosette')+'</div>';
  const jump='<nav class="festNav">'+btn('vJump:top','Début','','rot')+btn('vJump:here',vPassReady()?'À prendre':done?'30 / 30':'Palier '+(current+1),'green','wheat')+btn('vJump:last','Finale','','rosette')+'</nav>';
  const heads='<div class="festHead"><b>'+icon('wheat')+'Gratuit</b><em>Pts</em><b>'+icon('rosette')+'Premium</b></div>';
  const rows=vTiers.map(([need],i)=>'<div id="fest'+(i+1)+'" class="festRow '+(s.points>=need?'festPassed':next===vTiers[i]?'festNext':'')+((i+1)%5===0?' festRare':'')+'">'+festCard(s,i,1,premium)+'<span class="festNode"><b>'+(i+1)+'</b><em>'+need+'</em></span>'+festCard(s,i,2,premium)+'</div>').join('');
@@ -25634,7 +25593,7 @@ function vShopPage(){
  const money='<div class="bCoinGrid">'+bConsumables.map((k,i)=>'<div>'+bMoneyArt(i)+'<b>'+fmt(bShopCatalog[k][2])+'</b>'+buy(k)+'</div>').join('')+'</div>';
  const gains='<div class="bPerm"><div><b>Gains à vie</b><small>Ventes · Élevage · Contrats</small></div><div class="bBoosts">'+
  ['x2','x5'].map((k,i)=>'<div>'+icon('bag')+'<b>×'+(i?5:2)+'</b>'+buy(k)+'</div>').join('')+'</div></div>';
- const features=[['pass','rosette','Sans pub · '+vSeasonEnd()],['noAds','leaf','Zéro interstitielle']].map(([k,pic,sub])=>
+ const features=[['pass','rosette',(sansPubIOS403()?'Bonus sans vidéo · ':'')+vSeasonEnd()],['noAds','leaf','Bonus sans vidéo']].filter(([k])=>offreVisible403(k)).map(([k,pic,sub])=>
  '<div class="bPerk">'+icon(pic)+'<div><b>'+bShopCatalog[k][0]+'</b><small>'+sub+'</small></div>'+buy(k,k==='pass'?'yellow':'green')+'</div>').join('');
  return ['Boutique','<div class="bOffers"><div class="bStoreInfo">'+(web?mentionWeb401():estateTrial?'En visite':demo?'Simulation sans paiement':locked?'Boutique indisponible':'App Store')+'</div>'+
  pack+money+gains+'<div class="bPerks">'+features+'</div><div class="bExtras">'+btn('vBuy:restore','Restaurer les achats','','rot',locked)+btn('vPass','Pass','','wheat')+'</div></div>']
@@ -25660,8 +25619,9 @@ function vLevelPage(){
  '<div class="vtabs">'+btn('journal','Missions','','book')+btn('vsRank:global','Classement','green','rosette')+'</div>'+btn('vPass','Pass Fermier','yellow vwide','wheat')]
 }
 function vVisitorPage(){
- return ['Un visiteur !','<section class="vcard vguest"><div class="vline">'+icon('heart')+'<div><b>Cadeau du voyageur</b><small>1 vidéo → 1 lot</small></div></div></section>'+
- [['bag','Grand sac','+'+fmt(bBag())+' pièces'],['watchClassic','Livraisons ×2','Pendant 3 minutes'],['vwTicket','Un ticket','Roue chanceuse']].map(([k,t,d],i)=>'<div class="vcard vline vchoice">'+icon(k)+'<div><b>'+t+'</b><small>'+d+'</small></div>'+btn('vVisit:'+i,'Pub','yellow','vwFilm')+'</div>').join('')+btn('close','Plus tard','vwide')+'<small>Retour régulier</small>']
+ const inclus=bonusSansVideo403();
+ return ['Un visiteur !','<section class="vcard vguest"><div class="vline">'+icon('heart')+'<div><b>Cadeau du voyageur</b><small>'+(inclus?'Choisis un lot':'1 vidéo → 1 lot')+'</small></div></div></section>'+
+ [['bag','Grand sac','+'+fmt(bBag())+' pièces'],['watchClassic','Livraisons ×2','Pendant 3 minutes'],['vwTicket','Un ticket','Roue chanceuse']].map(([k,t,d],i)=>'<div class="vcard vline vchoice">'+icon(k)+'<div><b>'+t+'</b><small>'+d+'</small></div>'+btn('vVisit:'+i,inclus?'Choisir':'Pub','yellow',inclus?'cadeau375':'vwFilm')+'</div>').join('')+btn('close','Plus tard','vwide')+'<small>Retour régulier</small>']
 }
 function artGain379(k){
  // Chaque dessin est autonome, y compris dans l’aperçu sans atlas.
@@ -25787,7 +25747,7 @@ function vOfflinePage(){
  const r=state.v2.returnGift;if(!r)return ['Bon retour !',btn('close','Continuer')];
  const h=Math.floor(r.minutes/60),m=r.minutes%60,t=h?h+' h'+(m?' '+String(m).padStart(2,'0'):''):m?m+' min':'Moins d’une minute';
  const row=(k,n)=>'<li>'+(image322('coins')[0]==='_'?(window.Ferme344?.picture('good:'+k)||commande389(k)):symbol(k))+'<span>'+goods[k][0]+'</span><b>+'+fmt(n)+'</b></li>';
- const a=r.coins-r.paid;
+ const a=r.coins-r.paid,inclus=bonusSansVideo403();
  return ['Bon retour !','<section class="bilan379"><div class="sommaire379"><div class="temps379">'+icon('watch')+t+' d’absence</div>'+
    coffre393(true,true)+'<strong>'+(r.coins?gain393('coin')+'+'+fmt(r.coins)+' pièces':'Travaux terminés')+'</strong>'+
    '<small>'+(r.paid?fmt(r.paid)+' déjà encaissées'+(a?' · '+fmt(a)+' à recevoir':''):(r.seconds>28800?'Cumul en attente · 8 h par absence':'Jusqu’à 8 h par absence'))+'</small></div>'+
@@ -25796,7 +25756,7 @@ function vOfflinePage(){
    (r.faits.length?'<h3>À la ferme</h3><ul>'+r.faits.map(t=>'<li>'+icon('ok')+safeName(t)+'</li>').join('')+'</ul>':'')+'</div>':'')+
   '<div class="choix379">'+btn('vKeep','Récupérer','green')+
    (r.coins?'<p>Double tes pièces pour un total de <b>'+fmt(r.coins*2)+'</b></p>'+
-    '<button data-act="vDouble:gemmes" class="violet379'+prixCourt391(0,5)+'" aria-label="Doubler pour 5 gemmes"><if-l392>×2 · <if-n392>5</if-n392></if-l392> '+gain393('gem')+'</button>'+btn('vDouble','×2 · Pub','yellow','vwFilm'):'')+'</div></section>']
+    '<button data-act="vDouble:gemmes" class="violet379'+prixCourt391(0,5)+'" aria-label="Doubler pour 5 gemmes"><if-l392>×2 · <if-n392>5</if-n392></if-l392> '+gain393('gem')+'</button>'+btn('vDouble',inclus?'×2 · Offert':'×2 · Pub','yellow',inclus?'cadeau375':'vwFilm'):'')+'</div></section>']
 }
 
 Object.assign(paths,{
@@ -25864,8 +25824,8 @@ function vVideoOffer(ord,route='contract'){
  if(estateTrial||state.ship)return '';
  if(!vWheat(ord)&&route==='contract'){route='stock';ord=vWheatOrder(route)}
  if(!vWheat(ord))return '';
- let label=route==='stock'?'Pub · Blé ×2 · ':'Pub · Livrer ×2 · ';
- return btn('vWheat'+(route==='contract'?'':':'+route),label+fmt(2*bProceeds(ord)),'yellow vwide vdeliver','vwFilm')
+ const inclus=bonusSansVideo403(),label=(inclus?'':'Pub · ')+(route==='stock'?'Blé ×2 · ':'Livrer ×2 · ');
+ return btn('vWheat'+(route==='contract'?'':':'+route),label+fmt(2*bProceeds(ord)),'yellow vwide vdeliver',inclus?'cadeau375':'vwFilm')
 }
 async function vChoice(a,k,c){
  if(vBusy)return;
@@ -25928,7 +25888,7 @@ function demarrageAchats394(){
 function vBoot(){
  bBazaar.boot();
  if(!estateTrial&&!state.persona.done){if(qIntroFresh()&&state.qIntroStep<3)qIntroStart();else paOpen()}
- vClockInit();vOfferWhenFree=!!state.v2.returnGift;vWheelInit();vSocialInit();vShowReturn();
+ vOfferWhenFree=!!state.v2.returnGift;vWheelInit();vSocialInit();vShowReturn();
  setInterval(vSocialSync,20000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){vRefreshStore();vShowReturn()}});
  addEventListener('storage',e=>{if(!window.Ferme398?.active&&e.key===vReceiptKey()&&essaiAchats394()){vOwned=vRights(vRead(vReceiptKey()));bRestoreLegend();vRepaintStore()}})
@@ -26314,11 +26274,11 @@ function vWheelPage(){
  const studs=Array.from({length:24},(_,i)=>'<i style="left:'+(50+47.3*Math.sin(i*Math.PI/12))+'%;top:'+(50-47.3*Math.cos(i*Math.PI/12))+'%"></i>').join('');
  const titre=busy?pending?'Bonne chance !':'Vidéo en cours…':vwValid(w.last)?(prixOutil382?pictoOutilRoue382(prixOutil382):'★ ')+(w.result379?safeName(w.result379):w.lastBasis?vwLot(w.last,w.lastBasis)[2]:vwLots[w.last][2]):'À toi de tourner !';
  const timer=free?icon('rot')+'Tour offert':icon('watch')+'<b id="festCountdown">'+festClockText(w.next)+'</b>';
- const relaunch=free?2:2-w.ads;
+ const relaunch=free?2:2-w.ads,inclus=bonusSansVideo403();
  const top=busy?btn('vw:wait',pending?'Ça tourne !':'Vidéo…','green vwLaunch','',true):
   free?btn('vw:free','Tourner gratuitement','green vwLaunch','rot'):
   tickets?btn('vw:ticket','Utiliser un ticket','green vwLaunch','vwTicket'):btn('vw:pass','Tickets du Pass','green vwLaunch','vwTicket');
- const actions=top+'<div class="festRetry">'+(free?'':btn('vw:ad','Relance · '+relaunch+'/2','yellow vwVideo','vwFilm',busy||relaunch===0||estateTrial))+
+ const actions=top+'<div class="festRetry">'+(free?'':btn('vw:ad',(inclus?'Relance':'Vidéo')+' · '+relaunch+'/2','yellow vwVideo',inclus?'rot':'vwFilm',busy||relaunch===0||estateTrial))+
   '<span>Un tour offert'+(free?' ':'<br>')+'toutes les 5 h</span></div>';
  const rates='<details class="festOdds"><summary>Lots et probabilités</summary>'+lots.map(([key,caption,label],n)=>'<div>'+festSlice(n,key)+label+'<b>'+festOdds[n]+' %</b></div>').join('')+'</details>';
  return ['Roue chanceuse','<section class="vwBox festWheel">'+
@@ -26401,7 +26361,8 @@ async function vWheelCommand(a,k,monde=false){
   let ok=false;
   try{
    const ad=vAd('wheel');
-   vwUpdate();ok=await ad
+   if(!bonusSansVideo403())vwUpdate();
+   ok=await ad
   }catch{toast('Vidéo indisponible')}
   finally{vwWaiting=false}
   if(state.v2.wheel!==w)return;
@@ -26429,7 +26390,7 @@ const vGuest = (()=>{
  const g={phase:'absent',delay:35,age:0,walk:0,model:null}, projection=V();
  const offer=document.createElement('button');
  offer.id='vVisitOffer';offer.type='button';offer.hidden=true;
- offer.setAttribute('aria-label','Visiteur · choisir un bonus vidéo');
+ offer.setAttribute('aria-label','Visiteur · choisir un bonus');
  offer.innerHTML=icon('bag')+'<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#438e12" stroke="#faffde" stroke-width="2"/><path fill="#fff" d="M9 6.8 17.5 12 9 17.2Z"/></svg>';
  bubbleLayer.appendChild(offer);
  const active=()=>g.phase==='salut';
@@ -26522,6 +26483,10 @@ const vGuest = (()=>{
   projection.set(p.x,p.y+1.68,p.z).project(pfRenderCamera());
   const x=Math.round((projection.x+1)*innerWidth/2),y=Math.round((1-projection.y)*innerHeight/2-51+(still?0:2.2*sin(3*t)));
   const show=place389(x,y+27,34,28)&&bulleProche370(p)&&projection.z>=-1&&projection.z<=1&&x>39&&x<innerWidth-39&&y>=(innerWidth>innerHeight?67:innerHeight>=570?135:91)&&y+55<innerHeight-(innerHeight>=570?155:89);
+  if(show&&offer.hidden){
+   const badge=offer.lastElementChild.querySelector('path');
+   if(badge)badge.setAttribute('d',bonusSansVideo403()?'M5 11 10 16 19 6 21 8 10 20 3 13Z':'M9 6.8 17.5 12 9 17.2Z')
+  }
   offer.hidden=!show;
   if(show)offer.style.transform='translate3d('+(x-33)+'px,'+y+'px,0)'
  }
@@ -31745,7 +31710,8 @@ localPages.qSpeed=()=>{
  const top='<div class="vseason qDialCard" data-unlocked="'+(active?1:0)+'">'+qDial(rate)+'<div><b>Vitesse ×'+rate+'</b><span>'+status+'</span></div></div><div class="qChoices">'+choices+'</div>';
  let extra='';
  if(!perm&&!estateTrial){
-  const advert=timed?'':'<div>'+icon('vwFilm')+'<strong>×3 · 5 min</strong>'+btn('qSpeed:ad','Vidéo','green')+'</div>';
+  const inclus=bonusSansVideo403();
+  const advert=timed?'':'<div>'+icon(inclus?'cadeau375':'vwFilm')+'<strong>×3 · 5 min</strong>'+btn('qSpeed:ad',inclus?'Activer':'Vidéo','green')+'</div>';
   const pay='<div>'+icon('rosette')+'<strong>×3 à vie</strong>'+btn('qSpeed:buy',vNative()||vWebShop()?vPrice('speed3'):'Tester','yellow','',achatBloque401())+'</div>';
   extra='<div class="vcard qOffers">'+advert+pay+'</div>'+
    (vWebShop()?'<small class="qDemo">'+mentionWeb401()+'</small>':vNative()?'':'<small class="qDemo">Simulation sans paiement</small>')
@@ -31772,25 +31738,11 @@ function qSetSpeed(n){
 async function qSpeedAction(k){
  if(vBusy)return;
  if(k==='buy'&&vWebShop()&&mode==='qSpeed'&&!qLifetime())return Commerce331.request('speed3');
- return;
- if(mode!=='qSpeed')return;
+ if(k!=='ad'||mode!=='qSpeed'||estateTrial||qTriple())return;
  const q=state.v2;
- if(k==='1'||k==='2'||k==='3'){
-  if(k!=='3'||qTriple()){qSetSpeed(+k);return}
-  const offers=el('list').querySelector('.qOffers');
-  offers?.scrollIntoView?.({block:'nearest'});
-  if(!reducedMoves())offers?.animate?.([{transform:'scale(1)'},{transform:'scale(.96)',backgroundColor:'#ffdf44'},{transform:'scale(1)'}],{duration:380});
-  toast('Vidéo ou achat');return
- }
- if(estateTrial)return;
- if(k==='ad'&&!qTriple()){
-  if(await vAd('speed3')&&q===state.v2){
-   q.fastUntil=Date.now()+qVideoMs;
-   qSetSpeed(3)
-  }
- }else if(k==='buy'&&!qLifetime()){
-  await vPurchase('speed3');
-  if(qLifetime()&&q===state.v2)qSetSpeed(3)
+ if(await vAd('speed3')&&q===state.v2){
+  q.fastUntil=Date.now()+qVideoMs;
+  qSetSpeed(3)
  }
 }
 
@@ -32201,7 +32153,7 @@ function qSettings(){
  controls('distance','Distance caméra','p2eye',distance)+controls('speed','Sensibilité','qSlide',sensitive)+
  controls('look','Regard','p2eye','<div class="qModes">'+qChoice('qRegard349:0','Glisser',!p.pad349)+qChoice('qRegard349:1','Glisser + pad',!!p.pad349)+'</div>')+
  controls('swap','Inverser les joysticks','qSticks',swap)+controls('sun','Cycle lumineux','sun',qLight())+'</div>'+
- '<div class="p2bar">'+btn('menu','Menu','','home')+btn('qResetCam','Par défaut','','undo')+'</div></div>'+settingsCard()+'<p class="version356">Idle Farmer · Domaines v4.02</p>'
+ '<div class="p2bar">'+btn('menu','Menu','','home')+btn('qResetCam','Par défaut','','undo')+'</div></div>'+settingsCard()+'<p class="version356">Idle Farmer · Domaines v4.03</p>'
 }
 function qCameraCommand(a,k){
  const p=qPrefs();
@@ -33806,7 +33758,7 @@ function image373(ms){
    Toute la sauvegarde tient dans state.v356. Ce champ est facultatif : une partie
    plus ancienne le reçoit vide, sans autre modification. */
 window.Village356=(()=>{
- const VERSION='4.02';
+ const VERSION='4.03';
  const entier=(n,max=1e9)=>Number.isSafeInteger(n)&&n>=0?Math.min(n,max):0;
  const jour=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
  const pret=()=>!!state?.persona?.done&&!estateTrial&&!lectureBloquee338&&!loadingFarm;
@@ -40306,9 +40258,9 @@ function v32bApplyWorkerSkin(workerId,skinId){
 var v32bShopTab=0;
 function v32bShopPage(){if(typeof v34UnifiedShopPage==="function")return v34UnifiedShopPage();
  state.gems??=60;state.v32bOwnedSkins??=['rustic'];state.v32bOwnedWSkins??=[0];
- const tabs=['Gemmes & Packs','Speed & Sans pub','Skins Ouvriers','Skins Bâtiments','Tracteurs'];
+ const tabs=['Gemmes & Packs',sansPubIOS403()?'Speed & Sans pub':'Pass Fermier','Skins Ouvriers','Skins Bâtiments','Tracteurs'];
  const nav='<div class="v32bTabs">'+tabs.map((t,i)=>btn('v32bShopTab:'+i,t,i===v32bShopTab?'green':'')).join('')+'</div>';
- const bal='<div class="v32WHero"><div><b>Boutique · '+fmt(state.gems)+' Gemmes</b><small>'+fmt(state.money)+' pièces · '+(state.v32bNoAds?'Sans pub actif ✓':'Pub toutes les 7 min')+'</small></div>'+btn('v32bRestore','Restaurer','yellow')+'</div>';
+ const bal='<div class="v32WHero"><div><b>Boutique · '+fmt(state.gems)+' Gemmes</b><small>'+fmt(state.money)+' pièces'+(sansPubIOS403()&&bonusSansVideo403()?' · Bonus sans vidéo ✓':'')+'</small></div>'+btn('v32bRestore','Restaurer','yellow')+'</div>';
  let body='';
  if(v32bShopTab===0){
   const packs=[
@@ -40323,7 +40275,7 @@ function v32bShopPage(){if(typeof v34UnifiedShopPage==="function")return v34Unif
   }).join('')+'</div>';
  }else if(v32bShopTab===1){
   body='<div class="v32bGrid">'+
-   '<div class="v32bCard hot"><span class="v32bTag">Recommandé</span><span class="v32bIco">'+v32bProIcon('noads')+'</span><b>Sans Pub à vie</b><small>Retire les interstitielles</small>'+btn('v32bBuyNoAds',state.v32bNoAds?'Activé ✓':'0,99 €',state.v32bNoAds?'':'green','',!!state.v32bNoAds)+'</div>'+
+   (sansPubIOS403()?'<div class="v32bCard hot"><span class="v32bTag">Recommandé</span><span class="v32bIco">'+v32bProIcon('noads')+'</span><b>Sans Pub à vie</b><small>Bonus sans vidéo</small>'+btn('v32bBuyNoAds',state.v32bNoAds?'Activé ✓':'0,99 €',state.v32bNoAds?'':'green','',!!state.v32bNoAds)+'</div>':'')+
    '<div class="v32bCard"><span class="v32bIco">'+v32bProIcon('gem')+'</span><b>Pass Fermier Premium</b><small>Débloque les 50 paliers Premium</small>'+btn('v32bBuyPass',pass331()?'Activé ✓':Commerce331.price('pass'),'green','',!!pass331())+'</div>'+
    '</div>';
  }else if(v32bShopTab===2){
@@ -40739,7 +40691,7 @@ window.Reseau372=(()=>{
  const BRUTS=['t','x','z','r','large','stage','n','ready','lv','paint','crop','bales','start','end','water','food','bed'];
  function photo(){
   const n=v=>typeof v==='number'?Math.round(v*1000)/1000:v,o=objs().filter(q=>q.t!=='road'&&Number.isFinite(q.x)&&Number.isFinite(q.z)).slice(0,260).map(q=>{const r={};for(const k of BRUTS){const v=q[k];if(v!=null&&(v!==0||k==='x'||k==='z')&&v!==false&&typeof v!=='object')r[k]=n(v)}if(q.site)r.site=1;return r});
-  const p={v:1,jeu:'4.02',time:Math.round(state.time),paving:state.paving||0,owned:state.p2?.owned||[],allee:(state.v357?.allee||[]).slice(0,40),cut:(state.cut||[]).slice(-6000),evites:(state.arbres369?.evites||[]).slice(0,3000),objs:o};
+  const p={v:1,jeu:'4.03',time:Math.round(state.time),paving:state.paving||0,owned:state.p2?.owned||[],allee:(state.v357?.allee||[]).slice(0,40),cut:(state.cut||[]).slice(-6000),evites:(state.arbres369?.evites||[]).slice(0,3000),objs:o};
   while(JSON.stringify(p).length>165000&&(p.cut.length||p.objs.length>40)){p.cut=p.cut.slice(p.cut.length>>1);if(!p.cut.length)p.objs=p.objs.slice(0,p.objs.length*.8|0)}return p
  }
  const attendre=ms=>new Promise(r=>setTimeout(r,ms));
@@ -41188,7 +41140,7 @@ window.Reseau372=(()=>{
  // 4.02 · Auth REST isolée du multijoueur et de sa session anonyme.
  window.Compte402=(()=>{
   const slot='main',prefixe='ferme.domaines.compte.';
-  const suffixe=(slot==='main'?'':'.v402new')+(profil334?'.profil.'+profil334:'');
+  const suffixe=(slot==='main'?'':'.v403new')+(profil334?'.profil.'+profil334:'');
   const cle=k=>prefixe+k+suffixe,version='version.'+slot,suivi='suivi.'+slot;
   const lire=k=>{try{return localStorage.getItem(cle(k))}catch{return null}};
   const objet=k=>{try{return JSON.parse(lire(k))}catch{return null}};
@@ -41794,21 +41746,6 @@ function v32bSocialPage(){
 }
 localPages.v32bSocial=v32bSocialPage;
 
-// 8) End-of-Ad "Sans Pub" Popup (after 7-min interstitial!)
-function actualiserOffre401(){
- if(!vWebShop())return;
- const popup=document.getElementById('v32bAdOffer');if(!popup)return;
- if(vNoAds()||adfree331()||pass331()){popup.remove();return}
- const b=popup.querySelector('[data-act=v32bBuyNoAds]');
- if(b){b.disabled=achatBloque401();b.textContent=b.disabled?mentionWeb401():'Activer Sans Pub · '+Commerce331.price('noAds');b.title=mentionWeb401()}
-}
-function v32bShowNoAdsOffer(){
- if(state.v32bNoAds||vNoAds()||pass331()||document.getElementById('v32bAdOffer'))return;
- const div=document.createElement('div');div.id='v32bAdOffer';div.className='v32bAdOffer';
- div.innerHTML='<div class="v32bAdOfferBox"><span class="v32bIco">'+v32bProIcon('noads')+'</span><h3>Marre des pubs ?</h3><p>Passe en <b>Sans Pub à vie</b> pour jouer sans aucune interruption toutes les 7 minutes !</p><button class="green" data-act="v32bBuyNoAds">Activer Sans Pub · 0,99 €</button><button data-act="v32bCloseAdOffer">Plus tard</button></div>';
- document.body.appendChild(div);actualiserOffre401();
-}
-
 // 9) Real Progressive Construction Timers Formatter & Gem Speedup
 function v32bFmtTime(sec){
  sec=Math.max(0,Math.ceil(sec));
@@ -41825,7 +41762,6 @@ function v32bCommand(a,k){
  if(a==='v32bShopTab'){v32bShopTab=+k;panel('vShop',true);return}
  if(a==='v32bBuyGem'){return Commerce331.request('g'+String(k).replace(/^g/,''))}
  if(a==='v32bBuyNoAds'){return Commerce331.request('noAds')}
- if(a==='v32bCloseAdOffer'){document.getElementById('v32bAdOffer')?.remove();return}
  if(a==='v32bRestore')return Commerce331.request('restore');
  if(a==='v32bBuySpeed'){if(+k===3)return Commerce331.request('speed3');toast('Offre indisponible');return}
  if(a==='v32bBuyPass')return Commerce331.request('pass');
@@ -41974,7 +41910,6 @@ window.__v32b={
   implCount:v32bHitch.implements.length,
   hasCloud:!!window.IdleFarmerCloud,
   hasGC:!!(window.IdleFarmer&&window.IdleFarmer.gameCenter),
-  adGap:vAdGap,
   bldgs:[...models.keys()].map(o=>o.t)
  }),
  focusWheel:()=>{closePanel();v313OnWheelClicked()},
@@ -43290,7 +43225,7 @@ function v34DecoPage() {
 function v34ShopPage() {
  const tab = v32bShopTab || 'gems';
  let h = '<div class="v34CatRow">' +
-  [['gems', '💎 Gemmes'], ['speed', '⚡ Sans pub'], ['wskin', '👷 Ouvriers'], ['bskin', '🏠 Bâtiments'], ['equip', '🚜 Matériel']].map(([k, lbl]) =>
+  [['gems', '💎 Gemmes'], ['speed', sansPubIOS403()?'⚡ Sans pub':'Pass Fermier'], ['wskin', '👷 Ouvriers'], ['bskin', '🏠 Bâtiments'], ['equip', '🚜 Matériel']].map(([k, lbl]) =>
    '<button class="' + (tab === k ? 'on' : '') + '" data-act="v32bShopTab:' + k + '">' + lbl + '</button>'
   ).join('') +
   '<button data-act="v32bRestore" '+(achatBloque401()?'disabled':'')+'>↺ Restaurer</button>' +
@@ -43311,7 +43246,7 @@ function v34ShopPage() {
   ).join('') + '</div>';
  } else if (tab === 'speed') {
   const packs = [
-   ['🚫 Sans pub', state.v32bNoAds ? 'Actif ✓' : '0,99 €', 'v32bBuyNoAds', true],
+   ...(sansPubIOS403()?[['🚫 Sans pub', state.v32bNoAds ? 'Actif ✓' : '0,99 €', 'v32bBuyNoAds', true]]:[]),
    ['🏆 Pass 50', pass331() ? 'Actif ✓' : Commerce331.price('pass'), 'v32bBuyPass', false]
   ];
   h += '<div class="v34Grid">' + packs.map(([title, price, act, feat]) =>
@@ -43458,7 +43393,7 @@ function v34UnifiedShopPage(initialTab) {
  }
  // tab === 'packs' (Gemmes, Speed, Sans pub 0,99 €, Restaurer)
  const packs = [
-  ['🚫 Sans pub', state.v32bNoAds ? 'Actif ✓' : '0,99 €', 'v32bBuyNoAds', true],
+  ...(sansPubIOS403()?[['🚫 Sans pub', state.v32bNoAds ? 'Actif ✓' : '0,99 €', 'v32bBuyNoAds', true]]:[]),
   ['120 💎', '1,99 €', 'v32bBuyGem:120', false],
   ['550 💎', '4,99 €', 'v32bBuyGem:550', true],
   ['1 400 💎', '9,99 €', 'v32bBuyGem:1400', false],
@@ -43543,7 +43478,7 @@ function toucheRoue379(){
  if(vwFlight||vwWaiting)return btn('v313WorldSpin','En cours…','','rot',true);
  if(vWheelFree())return btn('v313WorldSpin','Tourner','','rot');
  if(state.v2.tickets>0)return btn('v313WorldSpin:ticket','1 ticket','','vwTicket');
- return festSyncWheel().ads<2&&!estateTrial?btn('v313WheelAd','Relancer','','vwFilm'):btn('v313GoToWheel','Lots','','vwTicket')
+ return festSyncWheel().ads<2&&!estateTrial?(bonusSansVideo403()?btn('v313WheelAd','Relancer','','rot'):btn('v313WheelAd','+1 · Vidéo','','vwFilm')):btn('v313GoToWheel','Lots','','vwTicket')
 }
 // v3.40 · Roue en émail. Rosace fixe sur le tambour, reliefs et écriteaux sur huit pivots.
 // 3.93 · L'émail et ses huit secteurs sont des sommets colorés, sans
@@ -51952,8 +51887,10 @@ ${cssAppui388}
     }
     h+=pack(de('legendary'),{c:'large363 or363c phare363',ruban:'MEILLEURE OFFRE',rouge:1,nom:'Pack légendaire',texte:'1 000 000 d’or, une tenue, une machine, un animal'});
     h+=pack(de('x2'),{c:'bleu363',ruban:'×2',texte:'Pour toujours'})+pack(de('x5'),{c:'violet363c phare363',ruban:'POPULAIRE',rouge:1,texte:'Pour toujours'});
-    h+=pack(de('pass'),{c:'or363c',nom:'Pass Premium',texte:'50 récompenses Or'})+pack(de('noAds'),{c:'vert363',nom:'Sans pub',texte:'Pour toujours'});
-    if(vWebShop())h+=pack(de('speed3'),{c:'large363 bleu363',texte:'Turbo permanent'});
+    const avecPub=sansPubIOS403();
+    h+=pack(de('pass'),{c:avecPub||vWebShop()?'or363c':'large363 or363c',nom:'Pass Premium',texte:'50 récompenses Or'});
+    if(avecPub)h+=pack(de('noAds'),{c:'vert363',nom:'Sans pub',texte:'Bonus sans vidéo'});
+    if(vWebShop())h+=pack(de('speed3'),{c:avecPub?'large363 bleu363':'bleu363',texte:'Turbo permanent'});
     if(!estateTrial)h+=button('onglet-defrichage','<img alt="" src="'+Defriche382.src('defrichage')+'"> Outils de défrichage','boisAcces382');
     h+='<div class="liens363">'+button('achat-store-restore',svg('compass')+'Restaurer les achats','lien363','',achatBloque401()?'disabled':'')+(Commerce331.preview()?'<small>Achats simulés</small>':'')+'</div>'
    }else{
@@ -52090,8 +52027,8 @@ ${cssAppui388}
  }
  /* ---------- 3.64 • Fenêtre d'achat ---------- */
  const TEINTES364={paths:'vert',build:'bleu',animal:'vert',vehicle:'indigo',tool:'indigo',worker:'or',skin:'violet',defense:'orange'};
- const OFFRES364={pass:['or','50 récompenses Or et aucune pub entre les écrans pendant la saison.',['Toute la saison','50 paliers']],
-  noAds:['vert','Aucune pub entre les écrans. Les vidéos à récompense restent au choix.',['Pour toujours']],
+ const OFFRES364={pass:['or',sansPubIOS403()?'50 récompenses Or et bonus sans vidéo pendant la saison.':'50 récompenses Or à débloquer pendant la saison.',['Toute la saison','50 paliers']],
+  noAds:['vert','Bonus sans vidéo',['Pour toujours']],
   speed3:['bleu','La ferme peut tourner trois fois plus vite.',['Pour toujours']],
   x2:['bleu','Double les gains de ta ferme.',['Pour toujours','Gains ×2']],x5:['violet','Multiplie les gains de ta ferme par cinq.',['Pour toujours','Remplace le ×2']],
   legendary:['or','Le grand coffre pour lancer ton domaine.',['1 000 000 d’or','1 tenue','1 machine','1 animal']],
@@ -53666,7 +53603,7 @@ function native328(o,options={}){
     row(a,'Tout livrer',fmt328(total)+' pièces','coin','freight',!total||v);
     row(a,'Contrats','Voisins','map','district');
     if(typeof vVideoOffer==='function'&&!v&&vVideoOffer(job))
-      row(a,'Bonus de livraison','Voir','gift','market',false,'Vidéo facultative depuis la commande');
+      row(a,'Bonus de livraison','Voir','gift','market',false,bonusSansVideo403()?'Bonus sans vidéo': 'Vidéo facultative depuis la commande');
     const stocks=tab('Stocks','capacity');
     row(stocks,'Stocks','Gérer','bag','trade',false,'Acheter ou vendre');
     if(!estateTrial&&niveau379(2))row(stocks,'Mon étal',Etal358.vendus()?Etal358.vendus()+' vendu'+(Etal358.vendus()>1?'s':''):'Vendre','coin',()=>panel('etal358'),false,'Les villageois achètent tes récoltes');
@@ -55874,8 +55811,8 @@ const Commerce331=(()=>{
   g120:1.99,g550:4.99,g1400:9.99,g3500:19.99,...vConfig.displayPrices};
  const euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
  const content={
-  pass:['Pass Premium','Piste Or · 50 paliers','Accès aux récompenses Or du mois et suppression des interstitielles pendant la saison.'],
-  noAds:['Sans pub','Achat permanent','Supprime les publicités interstitielles. Les vidéos de récompense restent facultatives.'],
+  pass:['Pass Premium','Piste Or · 50 paliers',sansPubIOS403()?'Accès aux récompenses Or du mois et aux bonus sans vidéo pendant la saison.':'Accès aux récompenses Or du mois.'],
+  noAds:['Sans pub','Achat permanent','Bonus sans vidéo'],
   speed3:['Vitesse ×3','Turbo permanent','Débloque la vitesse ×3 de la simulation, sans durée limite.'],
   x2:['Gains ×2','Bonus permanent','Double les gains éligibles. Seul le multiplicateur le plus élevé est appliqué.'],
   x5:['Gains ×5','Bonus permanent','Multiplie les gains éligibles par cinq. Remplace le bonus ×2.'],
@@ -55901,7 +55838,7 @@ const Commerce331=(()=>{
    return 'App Store'
  }
  async function request(k){
-   if(!content[k])return;
+   if(!offreVisible403(k)||!content[k])return;
    if(vWebShop())return vPurchase(k);
    if(estateTrial||loadingFarm||offline||vBusy||k!=='restore'&&paid(k)||!preview()&&!vHas('iap')){toast(note(k));return}
    if(vHas('iap')&&k!=='restore'&&!nativePrice(k)){
@@ -55909,11 +55846,11 @@ const Commerce331=(()=>{
     if(!nativePrice(k)){toast('Prix App Store non reçu · réessaie dans Offres');return}
    }
    await vPurchase(k);
-   if(adfree331())document.getElementById('v32bAdOffer')?.remove();
-   if(window.V327?.current()?.visible)V327.current().refresh()
+    if(window.V327?.current()?.visible)V327.current().refresh()
  }
  function rows(push){
    for(const [k,[nomBase,effect,details]] of Object.entries(content)){
+     if(!offreVisible403(k))continue;
      const name=k.startsWith('coins')?bShopCatalog[k][0]:nomBase;
    if(k==='speed3'&&!paid(k)&&!vWebShop())continue;
      const restore=k==='restore',gems=k[0]==='g',coins=k.startsWith('coins'),got=!restore&&paid(k);
@@ -64394,7 +64331,7 @@ function ciel386(pierre){
        play.disabled=!!m.busy||!m[k]||!!d.disabled;
        card.append(icon(k),node('strong','',name),node('small','',d.description||(!m[k]?'Indisponible':'')),play);list.append(card)
      }
-     body.append(button('mode.camera349','Réglages','v323-more',null,'Réglages'),list,node('p','version356','Idle Farmer · Domaines v4.02'))
+     body.append(button('mode.camera349','Réglages','v323-more',null,'Réglages'),list,node('p','version356','Idle Farmer · Domaines v4.03'))
    }
    // Les coordonnées de départ sont celles du viewport, en pixels CSS.
    const fx=new Set();
@@ -64518,10 +64455,10 @@ window.v323ConnectV3 = function v323ConnectV3(config) {
     const web=vWebShop(),demo=!vNative()&&!web,locked=web?achatBloque401():estateTrial||!demo&&!vHas('iap');
     return {busy:vBusy,restore:!locked,status:web?mentionWeb401():estateTrial?'En visite':locked?'Boutique indisponible':
       demo?'Simulation sans paiement':'App Store',
-      offers:Object.entries(bShopCatalog).map(([id,item])=>({
+      offers:Object.entries(bShopCatalog).filter(([id])=>offreVisible403(id)).map(([id,item])=>({
         id,name:item[0].replace('Speed ×','Vitesse x'),
         icon:({pass:'crown',speed3:'lightning',legendary:'chest',noAds:'medal'})[id]||'bag',
-        description:id==='pass'?'Fin le '+vSeasonEnd():id==='legendary'?fmt(item[2])+' pièces':'',
+        description:id==='noAds'?'Bonus sans vidéo':id==='pass'?'Fin le '+vSeasonEnd():id==='legendary'?fmt(item[2])+' pièces':'',
         price:web?vPrice(id):locked?'Indisponible':demo?'Tester':vPrice(id),owned:bIsPaid(id),disabled:locked
       }))};
   }
@@ -64782,7 +64719,7 @@ window.v323ConnectV3 = function v323ConnectV3(config) {
         { id: 'deco_326', icon: 'chest', name: 'Déco 3D · 5 raretés', description: '610 modèles · 3 050 variantes · 5 raretés', price: 'Ouvrir', owned: false, disabled: false },
         { id: 'build_catalog', icon: 'barn', name: 'Bâtiments & Matériel', description: 'Construire, tracteurs, skins & roue', price: 'Ouvrir', owned: false, disabled: false },
         { id: 'gold_bag', icon: 'bag', name: "Bourse d'or", description: '1 000 pièces · 20 gemmes', price: '20 gemmes', owned: false, disabled: (state.gems ?? 60) < 20 },
-        ...(vWebShop()?Object.entries(bShopCatalog).map(([id,k])=>({
+        ...(vWebShop()?Object.entries(bShopCatalog).filter(([id])=>offreVisible403(id)).map(([id,k])=>({
           id,icon:id==='pass'?'crown':id[0]==='g'?'gem':id==='speed3'?'lightning':id==='legendary'?'chest':'bag',
           name:k[0],description:mentionWeb401(),price:Commerce331.price(id),
           owned:id==='pass'?prem:id==='noAds'?adfree331():bIsPaid(id),disabled:achatBloque401()
@@ -64790,8 +64727,8 @@ window.v323ConnectV3 = function v323ConnectV3(config) {
         { id: 'gem_pack', icon: 'gem', name: 'Pack Gemmes', description: '500 gemmes', price: '4,99 €', owned: false, disabled: false },
         { id: 'royal_chest', icon: 'chest', name: 'Coffre royal', description: '5 000 pièces + 150 gemmes', price: '7,99 €', owned: false, disabled: false },
         { id: 'pass_gold', icon: 'crown', name: 'Pass Or', description: 'Ferme en fête · 50 paliers Or', price: prem ? 'Actif' : Commerce331.price('pass'), owned: prem, disabled: prem },
-        { id: 'noAds', icon: 'medal', name: 'Sans pub', description: 'Retire les interstitielles', price: noAds ? 'Actif' : Commerce331.price('noAds'), owned: noAds, disabled: noAds }
-        ])
+        { id: 'noAds', icon: 'medal', name: 'Sans pub', description: 'Bonus sans vidéo', price: noAds ? 'Actif' : Commerce331.price('noAds'), owned: noAds, disabled: noAds }
+        ].filter(item=>offreVisible403(item.id)))
       ]
     };
   }
