@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#88b94b"><meta name="apple-mobile-web-app-capable" content="yes"><title>Idle Farmer · Domaines v4.00</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#88b94b"><meta name="apple-mobile-web-app-capable" content="yes"><title>Idle Farmer · Domaines v4.01</title>
 <style id="prix392">
 @layer prix392{
 html body :is(if-n392,if-l392){pointer-events:none}
@@ -4523,6 +4523,8 @@ body .v323 .v325-s1 .v325-prizeName{font-size:min(7vw,var(--pPrize,27px))}
 body .v323 .v325-s1 .v325-finalTag{font-size:clamp(11px,3.55vw,14px)}
 body .v323 .v325-s1 .v325-unlock{font-size:min(4.5vw,17px);padding:0 6px;gap:5px;height:var(--pAct,40px);flex:none}
 body .v323 .v325-s1 .v325-cost{font-size:min(3.5vw,14px);padding:3px 4px}
+#v323 .v325-s1 .v325-heroText .v325-unlock.blocage401{font-size:11.5px!important;white-space:normal!important;text-align:center;line-height:1.04!important}
+#v323 .v325-unlock.blocage401 span{white-space:normal!important;line-height:1.04!important}
 body .v323 .v325-s1 .v325-progress{height:var(--pProg,61px);margin-top:-9px}
 body .v323 .v325-s1 .v325-rank{height:102%;width:auto;top:-2%}
 body .v323 .v325-s1 .v325-season{top:7%;left:18%;font-size:min(4.7vw,18px)}
@@ -11512,7 +11514,7 @@ const coffre394=(()=>{
    const p=JSON.parse(piece);let v=0;try{v=JSON.parse(dernier)?.rev394||0}catch{corrompu=true}verifier(p.version===v);
    state=decoder(p.raw);importation=true;if(p.repli)corrompu=true;return
   }catch{avis.push('Import ignoré. La copie de départ a été conservée.')}
-  const keys=[KEY,secours];if(!profil334)for(let i=9;i>0;i--)keys.push('ferme.iso.3D.'+i);
+  const keys=[KEY,secours];if(!profil334&&!KEY.endsWith('.v401new'))for(let i=9;i>0;i--)keys.push('ferme.iso.3D.'+i);
   for(const k of keys){
    const raw=k===KEY?dernier:lire(k);if(raw==null)continue;
    try{
@@ -16688,6 +16690,7 @@ function panel(m,keep=false){
  const panneau386=el('panel');
  Mouvement386.pret(panneau386);
  let entering=panneau386.hidden||!keep&&mode!==m;
+ if(entering&&!keep&&m==='vShop'&&vWebShop())Web401.actualiser();
  if(!keep)el('toast').style.opacity=0;mode=m;let title='',html='',s=state.stock,o=selected,b=(a,t,c='green',dis=false)=>btn(a,t,c,'',dis),r=(t,d,a,txt,dis=false)=>row(t,d,b(a,txt,'green',dis));
  if(window.ui323&&window.ui323.route(m,keep))return;if(Object.hasOwn(vPages,m)){[title,html]=vPage(m)}else if(m==='site'){if(!o?.site){closePanel();return}title=types[o.t][0];html=siteCard(o)}else if(Object.hasOwn(localPages,m)){[title,html]=localPages[m]()}else if(m==='repeat'){title='Programmer le champ';html=repeatSettings(o)}else if(m==='restore'){title=plots[plotFocus][0];html=restoreCard()}else if(m==='estates'){title='Domaines à restaurer';html=estateList()}else if(m==='journal'){title='Missions';html=journal()}else if(['produce','barnCard','garageCard','rations','field','animals','pit','improve'].includes(m)){
  title=types[o.t][0];html=m==='improve'?improveCard(o):m==='produce'?factoryCard(o):villageCard(o,({barnCard:deliveryCard,garageCard:()=>panelHead('Entretien')+'<strong>'+bonus(o)+'</strong>'+btn('motor','Matériel','green','tractor'),rations:()=>rationsCard(o),field:()=>cropCard(o)+repeatCard(o),animals:()=>animalsCard(o),pit:()=>pitCard(o)})[m]())
@@ -24527,13 +24530,19 @@ function vPost(name,action,payload={},timeout=15000){
   }catch(e){fail(e)}
  })
 }
-window.IdleFarmer=Object.assign(window.IdleFarmer||{},{receive:vReceive,version:2,build:'4.00'});
+window.IdleFarmer=Object.assign(window.IdleFarmer||{},{receive:vReceive,version:2,build:'4.01'});
 const vStoreKey='ferme.domaines.achats.2.',vAdClockKey='ferme.domaines.inter.2',vAdGap=420000;
 function vRead(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function vWrite(key,v){try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}}
-const vReceiptKey=()=>vStoreKey+(vNative()?'storekit':'demo');
+// Les portefeuilles web sont isolés par ferme, y compris le profil « Nouvelle Partie ».
+function vWebShop(){
+ if(vNative()||vHas('iap')||essaiAchats394()||!/^https?:$/.test(location.protocol))return false;
+ if(window.Android||window.cordova||window.ReactNativeWebView||/Android.*; wv\)/i.test(navigator.userAgent))return false;
+ try{return !window.Capacitor?.isNativePlatform?.()}catch{return false}
+}
+const vReceiptKey=()=>vStoreKey+(vNative()?'storekit':vWebShop()?'stripe.'+KEY+'.'+(state?.net372?.id||'-'):'demo');
 const essaiAchats394=()=>vConfig.testAchats===true&&!vNative()&&(['localhost','127.0.0.1','[::1]'].includes(location.hostname)||location.protocol==='file:');
-const initial394=window.IdleFarmer.initial394,cacheDroits394=vNative()||essaiAchats394()?vRead(vReceiptKey()):null;
+const initial394=window.IdleFarmer.initial394,cacheDroits394=vNative()||essaiAchats394()||vWebShop()&&state.net372?.id&&state.net372?.jeton?vRead(vReceiptKey()):null;
 delete window.IdleFarmer.initial394;
 // Boutique v3. Les identifiants sont surchargeables dans IdleFarmerConfig.productIds.
 // L’hôte StoreKit renvoie les droits complets après chaque vérification.
@@ -24571,7 +24580,20 @@ function vProduct(kind){
  return typeof override==='string'&&override?override:bShopCatalog[kind]?.[1]
 }
 
+// 4.01 · Les prix affichés ne sont jamais des paramètres de paiement.
+function achatBloque401(){
+ return vWebShop()&&(!Web401.disponible()||Web401.occupe||estateTrial||loadingFarm||offline)
+}
+function mentionWeb401(){
+ if(estateTrial||window.Ferme398?.active)return 'Achats sur « Ma ferme »';
+ if(navigator.onLine===false)return 'Connexion requise pour acheter';
+ if(loadingFarm||offline)return 'Chargement de la ferme…';
+ if(Web401.occupe)return 'Demande en cours…';
+ if(!Web401.disponible())return 'Achats indisponibles';
+ return 'Paiement sécurisé par Stripe'
+}
 function vPrice(kind){
+ if(vWebShop())return Commerce331.price(kind);
  if(!vNative())return essaiAchats394()?'Simulation':'App Store';
  const p=vPrices[vProduct(kind)];return typeof p==='string'?p.replace(/[<>&"']/g,'').slice(0,24):'App Store'
 }
@@ -24614,8 +24636,9 @@ function rapprocher394(){
  }
 }
 function bStoreCredit(tx,expected=''){if(window.Ferme398?.active)return 0;
+ const web=Web401.recu(tx);
  const kind=bConsumables.find(k=>vProduct(k)===tx?.productId);
- if(!kind||expected&&expected!==kind||tx?.verified!==true||(!vHas('iap')&&!essaiAchats394())||estateTrial||loadingFarm||offline||!coffre394.pret||coffre394.conflit)return 0;
+ if(!kind||expected&&expected!==kind||tx?.verified!==true||(!web&&!vHas('iap')&&!essaiAchats394())||estateTrial||loadingFarm||offline||!coffre394.pret||coffre394.conflit)return 0;
  const id=tx.transactionId;
  if(typeof id!=='string'||!/^[a-zA-Z0-9._:-]{1,140}$/.test(id))return 0;
  const token='credit.'+id,paid=bOrders(),cle=bOrderKey(token),avant=vRead(cle);
@@ -24624,12 +24647,19 @@ function bStoreCredit(tx,expected=''){if(window.Ferme398?.active)return 0;
  const valeur=avant?.montant||bShopCatalog[kind][2];
  if(!Number.isSafeInteger(valeur)||valeur<=0||avant?.produit&&avant.produit!==kind)return 0;
  let amount=0;
+ if(web&&avant?.profil===KEY&&!paid.includes(token))paid.push(token);
  if(!paid.includes(token)){
   amount=valeur;
   if(kind[0]==='g')state.gems=(state.gems??60)+amount;else state.money+=amount;
   paid.push(token)
  }
- if(!save()||!vRead(KEY)?.v2?.bOrders?.includes(token))throw Error('storage');
+ if(!save()||!vRead(KEY)?.v2?.bOrders?.includes(token)){
+  if(web&&amount){
+   if(kind[0]==='g')state.gems-=amount;else state.money-=amount;
+   paid.splice(paid.indexOf(token),1)
+  }
+  throw Error('storage')
+ }
  const ids=vRead(journal394()),journal=Array.isArray(ids)?ids:[];
  if(!journal.includes(token))journal.push(token);
  if(!vWrite(cle,{profil:KEY,produit:kind,montant:valeur})||!vWrite(journal394(),journal))throw Error('storage');
@@ -24679,6 +24709,7 @@ function prixTardif397(m){
  return true
 }
 function vRefreshStore(){if(window.Ferme398?.active)return;
+ if(vWebShop())return Web401.actualiser();
  if(estateTrial||vBusy)return;
  if(!vHas('iap')){if(essaiAchats394()||cacheDroits394)bRestoreLegend();return}
  if(catalogue397?.seq===vEntSeq)return catalogue397.promise;
@@ -24700,6 +24731,7 @@ function vRefreshStore(){if(window.Ferme398?.active)return;
  return appel.promise
 }
 function offrePass397(premium){
+ if(vWebShop())return {price:Commerce331.price('pass'),priceLoading:!!Web401.occupe,purchasable:!premium&&!achatBloque401()};
  const prix=prixApple397(),demo=Commerce331.preview();
  const attendre=!premium&&!estateTrial&&vHas('iap')&&!prix;
  if(!attendre||window.ui323?.dom.active!=='pass'){
@@ -24724,7 +24756,7 @@ function offrePass397(premium){
  }
 }
 
-function vRepaintStore(){if(['vPass','vShop','menu','qSpeed'].includes(mode))panel(mode,true);ui()}
+function vRepaintStore(){actualiserOffre401();if(['vPass','vShop','menu','qSpeed'].includes(mode))panel(mode,true);ui()}
 // Les démos ne sont jamais confondues avec les droits de l'application iOS.
 function vDemo(title,desc,yes,seconds=0,inter=false){
  return new Promise(resolve=>{
@@ -24747,7 +24779,244 @@ function vDemo(title,desc,yes,seconds=0,inter=false){
   if(d.showModal)d.showModal();else d.setAttribute('open','');Mouvement386.entrer(d)
  })
 }
-async function vPurchase(kind){if(window.Ferme398?.active){toast('Achats App Store sur « Ma ferme »');return}
+// 4.01 · Livraison web. Seule la réponse authentifiée de « list » peut
+// fournir des reçus. Un retour Checkout (ou « status ») ne donne aucun droit.
+const Web401=(()=>{
+ const pending='ferme.domaines.stripe.pending', suivi=pending+'.retour.'+KEY;
+ const endpoint='claim-web-purchases',recus=new WeakSet();
+ const durables=['noAds','speed3','x2','x5','legendary'];
+ const session=id=>typeof id==='string'&&/^[A-Za-z0-9._:-]{1,140}$/.test(id);
+ const personnel=()=>vWebShop()&&!window.Ferme398?.active&&!estateTrial&&!loadingFarm&&!offline&&!lectureBloquee338&&coffre394.pret&&!coffre394.conflit;
+ const disponible=()=>personnel()&&navigator.onLine!==false;
+ const meme=(ferme,id)=>state===ferme&&ferme.net372?.id===id&&personnel();
+ const boutique=()=>window.V327?.current?.();
+ let occupe=false,lecture=null,poll=null,parti=false,retourMemoire=null;
+ function message(txt){
+  const b=boutique();
+  if(b?.visible&&b.message401)b.message401(txt);else toast(txt)
+ }
+ function rafraichir(){
+  if(!vWebShop()||window.Ferme398?.active||!coffre394.pret)return;
+  vRepaintStore();
+  if(adfree331())document.getElementById('v32bAdOffer')?.remove();
+  const b=boutique();
+  if(b?.visible)b.actualiserAchats401?.()
+ }
+ function memoriser(k,v){
+  if(k===suivi)retourMemoire=v;
+  try{if(v==null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch{}
+ }
+ function urlPropre(){
+  const url=new URL(location.href);
+  url.hash='';url.searchParams.delete('stripe_checkout');url.searchParams.delete('session_id');
+  return url
+ }
+ function erreur(e){
+  if(e?.message==='storage')return 'Sauvegarde impossible · vérifie le stockage';
+  if(e?.message==='origin')return 'Ouvre le site officiel du jeu pour acheter';
+  if(e?.status===403||e?.status===401)return 'Ferme non reconnue · vérifie ta connexion';
+  if(e?.status===503||e?.status===502)return 'Paiement temporairement indisponible';
+  return navigator.onLine===false?'Connexion requise pour acheter':'Connexion aux achats impossible · réessaie'
+ }
+ async function appel(nom,corps,id,delai=13000){
+  const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),delai);
+  try{
+   const rep=await window.Reseau372.appelAchat401(nom,{...corps,player_id:id},ctrl.signal);
+   if(!rep.ok)throw Object.assign(Error('paiement'),{status:rep.status});
+   return await rep.json()
+  }finally{clearTimeout(t)}
+ }
+ function identifier(r){
+  if(!r||!session(r.session_id)||!['paid','granted'].includes(r.status))return false;
+  return typeof r.kind==='string'&&Object.hasOwn(bShopCatalog,r.kind)&&r.product_id===vProduct(r.kind)
+ }
+ function appliquer(liste,id,attendue){
+  if(!Array.isArray(liste?.purchases)||!liste.entitlements||typeof liste.entitlements!=='object'||Array.isArray(liste.entitlements))throw Error('liste');
+  const achats=liste.purchases.filter(identifier);
+  const accord=liste.entitlements;
+  // Le serveur peut retirer un avantage remboursé. Ne jamais reprendre
+  // des pièces, retirer un objet de la ferme ou toucher aux anciens droits locaux.
+  const droits=vRights(accord),mois=vSeasonID();
+  const complets=accord&&durables.every(k=>typeof accord[k]==='boolean')&&Object.hasOwn(accord,'premiumSeason');
+  const propres=achats.length===liste.purchases.length;
+  if(!complets&&!propres)throw Error('droits');
+  if(!complets)for(const k of durables)droits[k]=achats.some(a=>a.kind===k);
+  const passe=achats.some(a=>a.kind==='pass'&&a.season_id===mois);
+  droits.premiumSeason=(complets?droits.premiumSeason===mois:passe)&&
+    (!liste.season_id||liste.season_id===mois)&&(!achats.some(a=>a.kind==='pass')||passe)?mois:'';
+  const modifie=JSON.stringify(vOwned)!==JSON.stringify(droits);
+  const cle=vReceiptKey(),precedent=vRead(cle);
+  if(!precedent||JSON.stringify(vRights(precedent))!==JSON.stringify(droits)){
+   if(!vWrite(cle,{...droits,date394:Date.now()}))throw Error('storage')
+  }
+  if(vOwned.premiumSeason===mois&&!droits.premiumSeason&&!state.v32bPassPrem&&state.passOr394===mois)delete state.passOr394;
+  const ancienPack=bOrders().includes('legendary');
+  vOwned=droits;vChecked=true;
+  if(droits.premiumSeason)state.passOr394=mois;
+  if(droits.legendary)bRestoreLegend();
+  const ids=new Set(),vus=new Set();
+  let trouve=false,ajout=0;
+  for(const a of achats){
+   const sid=a.session_id,k=a.kind;
+   if(vus.has(sid))continue;
+   vus.add(sid);
+   if(bConsumables.includes(k)){
+    // Un achat « granted » a déjà été sauvegardé, même si sa copie
+    // locale a disparu. Un « paid » peut être une reprise après perte de l'ack.
+    if(a.status==='paid'){
+     const tx={verified:true,productId:a.product_id,transactionId:sid};
+     recus.add(tx);ajout+=bStoreCredit(tx,k);
+     if(!bOrders().includes('credit.'+sid))continue
+    }
+   }else if(k==='pass'){
+    if(a.season_id!==mois||droits.premiumSeason!==mois)continue
+   }else if(!droits[k])continue;
+   if(sid===attendue)trouve=true;
+   if(a.status==='paid')ids.add(sid)
+  }
+  const pack=!!droits.legendary&&!ancienPack;
+  if(modifie||pack||ids.size){
+   if(!save())throw Error('storage');
+   const stock=vRead(KEY);
+   if(stock?.net372?.id!==id||stock.rev394!==state.rev394||
+      droits.legendary&&(!stock.v2?.bOrders?.includes('legendary')||!vRead(bOrderKey('legendary'))))throw Error('storage');
+   for(const a of achats)if(ids.has(a.session_id)&&bConsumables.includes(a.kind)&&!stock.v2?.bOrders?.includes('credit.'+a.session_id))throw Error('storage')
+  }
+  if(modifie||ajout||pack){
+   if(mode)vHeaderBalance();
+   rafraichir()
+  }
+  return {ids:[...ids],trouve,ajout,actif:durables.some(k=>droits[k])||!!droits.premiumSeason}
+ }
+ async function charger(ferme,id,sid){
+  const liste=await appel(endpoint,{action:'list'},id);
+  if(!meme(ferme,id))return null;
+  const r=appliquer(liste,id,sid);
+  if(r.ids.length&&disponible()){
+   try{await appel(endpoint,{action:'ack',session_ids:r.ids},id)}catch{
+    // La prochaine lecture retrouve « paid » et réutilise le reçu déjà persisté.
+   }
+  }
+  return meme(ferme,id)?r:null
+ }
+ async function liste(sid='',force=false){
+  if(!disponible()||!state.net372?.id||!state.net372.jeton)return null;
+  const ferme=state,id=ferme.net372.id;
+  if(lecture){
+   if(!force&&lecture.ferme===ferme&&lecture.id===id)return lecture.promise;
+   try{await lecture.promise}catch{}
+   if(!meme(ferme,id))return null;
+   if(lecture)return liste(sid,force)
+  }
+  const l=lecture={ferme,id};
+  try{l.promise=charger(ferme,id,sid);return await l.promise}finally{if(lecture===l)lecture=null}
+ }
+ async function achat(k){
+  if(window.Ferme398?.active){toast('Achats sur « Ma ferme »');return}
+  if(occupe||parti||vBusy)return;
+  if(!disponible()){message(navigator.onLine===false?'Connexion requise pour acheter':'Retourne sur ta ferme pour gérer tes achats');return}
+  if(k!=='restore'&&!Object.hasOwn(bShopCatalog,k))return;
+  if(k==='pass'&&state.passSaison&&state.passSaison!==vSeasonID()){message('Vérifie la date de ton appareil');return}
+  const ferme=state;
+  occupe=vBusy=true;
+  try{
+   rafraichir();
+   if(k==='restore'){
+    if(!ferme.net372?.id||!ferme.net372.jeton){message('Aucun achat associé à cette ferme');return}
+    const r=await liste('',true);
+    if(r)message(r.actif||r.ajout?'Achats restaurés':'Aucun achat actif');
+    return
+   }
+   if(bIsPaid(k)||k==='pass'&&pass331()||k==='noAds'&&adfree331()){message('Cet avantage est déjà actif');return}
+   const retour=urlPropre();
+   if(!(retour.origin==='https://cyprienmazel-stack.github.io'&&retour.pathname.startsWith('/idlefarmerdomaines/'))&&
+      !['localhost','127.0.0.1','[::1]'].includes(retour.hostname))throw Error('origin');
+   if(!await window.Reseau372.inscrireAchat401())throw Error('identite');
+   const id=ferme.net372?.id;
+   if(!id||!meme(ferme,id))return;
+   if(!save()||vRead(KEY)?.net372?.id!==id)throw Error('storage');
+   memoriser(pending,k);
+   const reponse=await appel('create-checkout-session',{product_id:vProduct(k),return_url:retour.href},id,22000);
+   if(!meme(ferme,id))return;
+   const dest=new URL(reponse.url);
+   if(dest.protocol!=='https:'||dest.origin!=='https://checkout.stripe.com'||dest.username||dest.password||!session(reponse.session_id))throw Error('checkout');
+   if(!save())throw Error('storage');
+   location.assign(dest.href);parti=true
+  }catch(e){
+   if(k!=='restore')memoriser(pending,null);
+   if(ferme!==state||window.Ferme398?.active)return;
+   if(e?.status===409){
+    message('Cet avantage est déjà actif');
+    try{await liste('',true)}catch{}
+   }else message(erreur(e))
+  }finally{
+   occupe=vBusy=false;
+   if(!parti)rafraichir()
+  }
+ }
+ function reprise(){
+  try{
+   const a=JSON.parse(retourMemoire??sessionStorage.getItem(suivi));
+   if(a?.id===state.net372?.id&&session(a?.sid)&&Number.isFinite(a.fin)&&a.fin>Date.now())return a
+  }catch{}
+  return null
+ }
+ async function attendre({sid,id,fin}){
+  const ferme=state,limite=Math.min(fin,Date.now()+30000);
+  let statut='';
+  while(meme(ferme,id)&&disponible()&&Date.now()<limite){
+   const debut=Date.now();
+   try{
+    const r=await appel(endpoint,{action:'status',session_id:sid},id,Math.min(4600,limite-debut));
+    statut=r?.status;
+    if(['paid','granted','expired','refunded','disputed'].includes(statut))break
+   }catch(e){if([400,401,403,404].includes(e?.status))break}
+   const pause=Math.min(2000-(Date.now()-debut),limite-Date.now());
+   if(pause>0)await new Promise(ok=>setTimeout(ok,pause))
+  }
+  if(!meme(ferme,id)||!disponible())return;
+  const r=await liste(sid,true);
+  if(!r||!meme(ferme,id))return;
+  const termine=['expired','refunded','disputed'].includes(statut);
+  if(r.trouve||termine||Date.now()>=limite)memoriser(suivi,null);
+  message(r.trouve?'Achat livré':termine?'Paiement non validé':'Livraison en attente · vérification à la prochaine connexion')
+ }
+ async function actualiser(){
+  if(!disponible()||parti||!state.net372?.id||!state.net372.jeton)return;
+  if(poll)return poll.catch(()=>{});
+  const a=reprise();
+  try{
+   if(!a)return await liste();
+   poll=attendre(a);await poll
+  }catch(e){
+   if(a||e?.message==='storage')message(erreur(e))
+  }finally{if(a)poll=null}
+ }
+ function demarrer(){
+  if(!vWebShop()||estateTrial||window.Ferme398?.active)return;
+  const url=new URL(location.href),etat=url.searchParams.get('stripe_checkout'),sid=url.searchParams.get('session_id');
+  if(etat==='cancel'||etat==='success'){
+   memoriser(pending,null);memoriser(suivi,null);
+   if(etat==='success'&&session(sid)&&state.net372?.id){
+    memoriser(suivi,JSON.stringify({sid,id:state.net372.id,fin:Date.now()+30000}))
+   }
+   const propre=urlPropre();propre.hash=url.hash;
+   try{history.replaceState(history.state,'',propre.href)}catch{}
+   message(etat==='cancel'?'Achat annulé':'Paiement reçu, livraison en cours…')
+  }
+  actualiser()
+ }
+ addEventListener('offline',()=>{if(vWebShop())rafraichir()});
+ addEventListener('online',()=>{if(vWebShop()){rafraichir();actualiser()}});
+ addEventListener('pageshow',e=>{
+  if(!e.persisted||!vWebShop())return;
+  parti=false;rafraichir();actualiser()
+ });
+ return {achat,demarrer,actualiser,disponible,recu:tx=>recus.delete(tx),get occupe(){return occupe||parti}}
+})();
+async function vPurchase(kind){
+ if(vWebShop())return Web401.achat(kind);
+ if(window.Ferme398?.active){toast('Achats App Store sur « Ma ferme »');return}
  if(kind==='pass'&&state.passSaison&&state.passSaison!==vSeasonID()){toast('Vérifie la date de ton appareil');return}
  if((!vHas('iap')&&!essaiAchats394())||!coffre394.pret||coffre394.conflit){toast('Achats indisponibles · ouvre l’application iOS');return}
  if(vBusy||estateTrial||loadingFarm||offline)return;
@@ -25160,9 +25429,9 @@ function bMoneyArt(i){
  return '<svg class="bCoinsArt" viewBox="0 0 100 65" aria-hidden="true"><ellipse cx="50" cy="58" rx="38" ry="5" fill="#a0442238"/>'+art+shine+'</svg>'
 }
 function vShopPage(){
- const demo=essaiAchats394(),locked=estateTrial||!demo&&!vHas('iap');
+ const web=vWebShop(),demo=essaiAchats394(),locked=web?achatBloque401():estateTrial||!demo&&!vHas('iap');
  function buy(k,color='green'){
-  const active=bIsPaid(k),text=active?'Actif':estateTrial?'Visite':locked?'Indisponible':demo?'Tester':vPrice(k);
+  const active=bIsPaid(k),text=active?'Actif':web?vPrice(k):estateTrial?'Visite':locked?'Indisponible':demo?'Tester':vPrice(k);
   return '<button class="bBuy '+(active?'bBought':color)+'" data-act="vBuy:'+k+'" aria-label="'+bShopCatalog[k][0]+' · '+text+'" '+(active||locked?'disabled':'')+'>'+(active?icon('ok'):'')+text+'</button>'
  }
  const legendary=[ [bAnimalPic(0),bAnimalName(0)],[bStylePic(62),bStyleName(62)],[bGearPic(4),bGearName(4)] ];
@@ -25173,7 +25442,7 @@ function vShopPage(){
  ['x2','x5'].map((k,i)=>'<div>'+icon('bag')+'<b>×'+(i?5:2)+'</b>'+buy(k)+'</div>').join('')+'</div></div>';
  const features=[['pass','rosette','Sans pub · '+vSeasonEnd()],['noAds','leaf','Zéro interstitielle']].map(([k,pic,sub])=>
  '<div class="bPerk">'+icon(pic)+'<div><b>'+bShopCatalog[k][0]+'</b><small>'+sub+'</small></div>'+buy(k,k==='pass'?'yellow':'green')+'</div>').join('');
- return ['Boutique','<div class="bOffers"><div class="bStoreInfo">'+(estateTrial?'En visite':demo?'Simulation sans paiement':locked?'Boutique indisponible':'App Store')+'</div>'+
+ return ['Boutique','<div class="bOffers"><div class="bStoreInfo">'+(web?mentionWeb401():estateTrial?'En visite':demo?'Simulation sans paiement':locked?'Boutique indisponible':'App Store')+'</div>'+
  pack+money+gains+'<div class="bPerks">'+features+'</div><div class="bExtras">'+btn('vBuy:restore','Restaurer les achats','','rot',locked)+btn('vPass','Pass','','wheat')+'</div></div>']
 }
 
@@ -25458,6 +25727,7 @@ function vHeartbeat(){
 }
 function demarrageAchats394(){
  if(estateTrial)return;
+ if(vWebShop()){Web401.demarrer();return}
  if(initial394)try{vAcceptRights(initial394);return}catch{}
  vRefreshStore()
 }
@@ -31282,11 +31552,11 @@ localPages.qSpeed=()=>{
  let extra='';
  if(!perm&&!estateTrial){
   const advert=timed?'':'<div>'+icon('vwFilm')+'<strong>×3 · 5 min</strong>'+btn('qSpeed:ad','Vidéo','green')+'</div>';
-  const pay='<div>'+icon('rosette')+'<strong>×3 à vie</strong>'+btn('qSpeed:buy',vNative()?vPrice('speed3'):'Tester','yellow')+'</div>';
+  const pay='<div>'+icon('rosette')+'<strong>×3 à vie</strong>'+btn('qSpeed:buy',vNative()||vWebShop()?vPrice('speed3'):'Tester','yellow','',achatBloque401())+'</div>';
   extra='<div class="vcard qOffers">'+advert+pay+'</div>'+
-   (vNative()?'':'<small class="qDemo">Simulation sans paiement</small>')
+   (vWebShop()?'<small class="qDemo">'+mentionWeb401()+'</small>':vNative()?'':'<small class="qDemo">Simulation sans paiement</small>')
  }
- if(!estateTrial)extra+=btn('vBuy:restore','Restaurer les achats','vwide','rot');
+ if(!estateTrial)extra+=btn('vBuy:restore','Restaurer les achats','vwide','rot',achatBloque401());
  return ['Vitesse','<div class="vpage qPanel">'+top+extra+'</div>']
 };
 function qSpeedClock(){
@@ -31307,6 +31577,7 @@ function qSetSpeed(n){
 }
 async function qSpeedAction(k){
  if(vBusy)return;
+ if(k==='buy'&&vWebShop()&&mode==='qSpeed'&&!qLifetime())return Commerce331.request('speed3');
  return;
  if(mode!=='qSpeed')return;
  const q=state.v2;
@@ -31736,7 +32007,7 @@ function qSettings(){
  controls('distance','Distance caméra','p2eye',distance)+controls('speed','Sensibilité','qSlide',sensitive)+
  controls('look','Regard','p2eye','<div class="qModes">'+qChoice('qRegard349:0','Glisser',!p.pad349)+qChoice('qRegard349:1','Glisser + pad',!!p.pad349)+'</div>')+
  controls('swap','Inverser les joysticks','qSticks',swap)+controls('sun','Cycle lumineux','sun',qLight())+'</div>'+
- '<div class="p2bar">'+btn('menu','Menu','','home')+btn('qResetCam','Par défaut','','undo')+'</div></div>'+settingsCard()+'<p class="version356">Idle Farmer · Domaines v4.00</p>'
+ '<div class="p2bar">'+btn('menu','Menu','','home')+btn('qResetCam','Par défaut','','undo')+'</div></div>'+settingsCard()+'<p class="version356">Idle Farmer · Domaines v4.01</p>'
 }
 function qCameraCommand(a,k){
  const p=qPrefs();
@@ -33341,7 +33612,7 @@ function image373(ms){
    Toute la sauvegarde tient dans state.v356. Ce champ est facultatif : une partie
    plus ancienne le reçoit vide, sans autre modification. */
 window.Village356=(()=>{
- const VERSION='4.00';
+ const VERSION='4.01';
  const entier=(n,max=1e9)=>Number.isSafeInteger(n)&&n>=0?Math.min(n,max):0;
  const jour=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
  const pret=()=>!!state?.persona?.done&&!estateTrial&&!lectureBloquee338&&!loadingFarm;
@@ -40274,7 +40545,7 @@ window.Reseau372=(()=>{
  const BRUTS=['t','x','z','r','large','stage','n','ready','lv','paint','crop','bales','start','end','water','food','bed'];
  function photo(){
   const n=v=>typeof v==='number'?Math.round(v*1000)/1000:v,o=objs().filter(q=>q.t!=='road'&&Number.isFinite(q.x)&&Number.isFinite(q.z)).slice(0,260).map(q=>{const r={};for(const k of BRUTS){const v=q[k];if(v!=null&&(v!==0||k==='x'||k==='z')&&v!==false&&typeof v!=='object')r[k]=n(v)}if(q.site)r.site=1;return r});
-  const p={v:1,jeu:'4.00',time:Math.round(state.time),paving:state.paving||0,owned:state.p2?.owned||[],allee:(state.v357?.allee||[]).slice(0,40),cut:(state.cut||[]).slice(-6000),evites:(state.arbres369?.evites||[]).slice(0,3000),objs:o};
+  const p={v:1,jeu:'4.01',time:Math.round(state.time),paving:state.paving||0,owned:state.p2?.owned||[],allee:(state.v357?.allee||[]).slice(0,40),cut:(state.cut||[]).slice(-6000),evites:(state.arbres369?.evites||[]).slice(0,3000),objs:o};
   while(JSON.stringify(p).length>165000&&(p.cut.length||p.objs.length>40)){p.cut=p.cut.slice(p.cut.length>>1);if(!p.cut.length)p.objs=p.objs.slice(0,p.objs.length*.8|0)}return p
  }
  const attendre=ms=>new Promise(r=>setTimeout(r,ms));
@@ -40637,7 +40908,60 @@ window.Reseau372=(()=>{
    save();redessiner()
   }catch{}
  }
- const api={get clientClan398(){return ouverture?null:client},consentement394,rpcClan,copier,profil,page,classement,action,tick,animer,visiter,sortir,saluer,connecter,pousser,photo,relire,quitter,
+ // 4.01 · Les paiements n'activent ni le partage de la ferme ni la présence en ligne.
+ const fermeAchat401=()=>vWebShop()&&!window.Ferme398?.active&&!estateTrial&&!loadingFarm&&
+  !lectureBloquee338&&!offline&&coffre394.pret&&!coffre394.conflit&&navigator.onLine!==false;
+ const valide401=s=>idOk(s?.id)&&typeof s.jeton==='string'&&/^[A-Za-z0-9]{64}$/.test(s.jeton);
+ function poster401(chemin,s,corps,signal,prefer){
+  const headers={apikey:CLE,'content-type':'application/json','x-farm-write-token':s.jeton};
+  if(prefer)headers.Prefer=prefer;
+  return fetch(URL372+chemin,{method:'POST',headers,body:JSON.stringify({...corps,player_id:s.id}),
+   credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal})
+ }
+ let inscrite401='';
+ async function inscrireAchat401(){
+  let delai;
+  try{
+   if(!fermeAchat401())return false;
+   const ferme=state,avant=ferme.net372;
+   // Un identifiant incomplet provenant d'une ancienne sauvegarde n'est pas
+   // remplacé silencieusement au moment d'un paiement.
+   if((avant?.id||avant?.jeton)&&!valide401(avant))return false;
+   const s=valide401(avant)?avant:moi(),id=s.id,preuve=s.jeton;
+   if(!valide401(s)||!save())return false;
+   if(inscrite401===id||existe&&CODE.test(s.code||''))return true;
+   // Une insertion simple suffit pour créer la fiche privée.
+   // En cas de doublon, Checkout vérifie toujours le jeton de la ferme existante.
+   const ctrl=new AbortController();
+   delai=setTimeout(()=>ctrl.abort(),12000);
+   const r=await poster401('/rest/v1/farms',s,{
+    display_name:'Fermier',avatar_color:'#3f7fe0',avatar_config:{},
+    barn_level:1,trophies:0,prestige:0,farm_snapshot:{v:1,objs:[]},is_public:false
+   },ctrl.signal,'return=minimal');
+   if(!r.ok){
+    if(r.status!==409)return false;
+    const erreur=await r.json();
+    if(erreur?.code!=='23505')return false
+   }
+   if(!fermeAchat401()||state!==ferme||state.net372!==s||s.id!==id||s.jeton!==preuve)return false;
+   inscrite401=id;return true
+  }catch{return false}finally{clearTimeout(delai)}
+ }
+ async function appelAchat401(nom,corps={},signal){
+  const s=state?.net372;
+  if(!fermeAchat401()||!valide401(s)||corps.player_id!=null&&corps.player_id!==s.id)throw Error('Connexion requise');
+  let demande;
+  if(nom==='create-checkout-session')demande={product_id:corps.product_id,return_url:corps.return_url};
+  else if(nom==='claim-web-purchases'){
+   const {action,session_id,session_ids}=corps;
+   if(action==='status')demande={action,session_id};
+   else if(action==='list')demande={action};
+   else if(action==='ack')demande={action,session_ids}
+  }
+  if(!demande)throw Error('Demande inconnue');
+  return poster401('/functions/v1/'+nom,s,demande,signal)
+ }
+ const api={get clientClan398(){return ouverture?null:client},inscrireAchat401,appelAchat401,consentement394,rpcClan,copier,profil,page,classement,action,tick,animer,visiter,sortir,saluer,connecter,pousser,photo,relire,quitter,
   get etat(){return etat},get monde(){return visite?.monde},get visite(){return visite},get pied(){return !!visite?.pied},get marcheur(){return visite?.moi},get view(){return visite?visite.pied?visite.oeil:cam:undefined},get autres(){return autres},get moi(){return moi()},get salle(){return salle},get message(){return message},get canalOk(){return canalOk}};
  return api
 })();
@@ -40692,11 +41016,18 @@ function v32bSocialPage(){
 localPages.v32bSocial=v32bSocialPage;
 
 // 8) End-of-Ad "Sans Pub" Popup (after 7-min interstitial!)
+function actualiserOffre401(){
+ if(!vWebShop())return;
+ const popup=document.getElementById('v32bAdOffer');if(!popup)return;
+ if(vNoAds()||adfree331()||pass331()){popup.remove();return}
+ const b=popup.querySelector('[data-act=v32bBuyNoAds]');
+ if(b){b.disabled=achatBloque401();b.textContent=b.disabled?mentionWeb401():'Activer Sans Pub · '+Commerce331.price('noAds');b.title=mentionWeb401()}
+}
 function v32bShowNoAdsOffer(){
  if(state.v32bNoAds||vNoAds()||pass331()||document.getElementById('v32bAdOffer'))return;
  const div=document.createElement('div');div.id='v32bAdOffer';div.className='v32bAdOffer';
  div.innerHTML='<div class="v32bAdOfferBox"><span class="v32bIco">'+v32bProIcon('noads')+'</span><h3>Marre des pubs ?</h3><p>Passe en <b>Sans Pub à vie</b> pour jouer sans aucune interruption toutes les 7 minutes !</p><button class="green" data-act="v32bBuyNoAds">Activer Sans Pub · 0,99 €</button><button data-act="v32bCloseAdOffer">Plus tard</button></div>';
- document.body.appendChild(div);
+ document.body.appendChild(div);actualiserOffre401();
 }
 
 // 9) Real Progressive Construction Timers Formatter & Gem Speedup
@@ -42183,7 +42514,7 @@ function v34ShopPage() {
   [['gems', '💎 Gemmes'], ['speed', '⚡ Sans pub'], ['wskin', '👷 Ouvriers'], ['bskin', '🏠 Bâtiments'], ['equip', '🚜 Matériel']].map(([k, lbl]) =>
    '<button class="' + (tab === k ? 'on' : '') + '" data-act="v32bShopTab:' + k + '">' + lbl + '</button>'
   ).join('') +
-  '<button data-act="v32bRestore">↺ Restaurer</button>' +
+  '<button data-act="v32bRestore" '+(achatBloque401()?'disabled':'')+'>↺ Restaurer</button>' +
  '</div>';
 
  if (tab === 'equip') {
@@ -42197,7 +42528,7 @@ function v34ShopPage() {
    ['3 500 💎', '19,99 €', 'v32bBuyGem:3500', true]
   ];
   h += '<div class="v34Grid">' + packs.map(([title, price, act, feat]) =>
-   '<div class="v34ShopCard' + (feat ? ' featured' : '') + '">' + v32bGemSvg(38) + '<b>' + title + '</b><button class="green" data-act="' + act + '">' + price + '</button></div>'
+   '<div class="v34ShopCard' + (feat ? ' featured' : '') + '">' + v32bGemSvg(38) + '<b>' + title + '</b><button class="green" data-act="' + act + '" '+(achatBloque401()?'disabled':'')+'>' + price + '</button></div>'
   ).join('') + '</div>';
  } else if (tab === 'speed') {
   const packs = [
@@ -42205,7 +42536,7 @@ function v34ShopPage() {
    ['🏆 Pass 50', pass331() ? 'Actif ✓' : Commerce331.price('pass'), 'v32bBuyPass', false]
   ];
   h += '<div class="v34Grid">' + packs.map(([title, price, act, feat]) =>
-   '<div class="v34ShopCard' + (feat ? ' featured' : '') + '"><b>' + title + '</b><button class="' + (feat ? 'yellow' : 'green') + '" data-act="' + act + '">' + price + '</button></div>'
+   '<div class="v34ShopCard' + (feat ? ' featured' : '') + '"><b>' + title + '</b><button class="' + (feat ? 'yellow' : 'green') + '" data-act="' + act + '" '+(achatBloque401()?'disabled':'')+'>' + price + '</button></div>'
   ).join('') + '</div>';
  } else if (tab === 'wskin') {
   h += '<div class="v34Grid">' + v32bWorkerSkins.map((sk, i) =>
@@ -42356,9 +42687,9 @@ function v34UnifiedShopPage(initialTab) {
   ['🏆 Pass 50', pass331() ? 'Actif ✓' : Commerce331.price('pass'), 'v32bBuyPass', true]
  ];
  const pHtml = '<div class="v34Grid">' + packs.map(([title, price, act, feat]) =>
-  '<div class="v34ShopCard' + (feat ? ' featured' : '') + '">' + (title.includes('💎') ? v32bGemSvg(34) : '') + '<b>' + title + '</b><button class="' + (feat ? 'yellow' : 'green') + '" data-act="' + act + '">' + price + '</button></div>'
- ).join('') + '</div><div style="text-align:center;margin-top:10px"><button data-act="v32bRestore">↺ Restaurer achats</button></div>';
- return ['Boutique', topTabs + pHtml];
+  '<div class="v34ShopCard' + (feat ? ' featured' : '') + '">' + (title.includes('💎') ? v32bGemSvg(34) : '') + '<b>' + title + '</b><button class="' + (feat ? 'yellow' : 'green') + '" data-act="' + act + '" '+(achatBloque401()?'disabled':'')+'>' + price + '</button></div>'
+ ).join('') + '</div><div style="text-align:center;margin-top:10px"><button data-act="v32bRestore" '+(achatBloque401()?'disabled':'')+'>↺ Restaurer achats</button></div>';
+ return ['Boutique', topTabs + (vWebShop()?'<p class="note">'+mentionWeb401()+'</p>':'') + pHtml];
 }
 
 // Handle v34ShopSec tab switching cleanly
@@ -49863,6 +50194,8 @@ ${`/* ===== 3.63 · Boutique ===== */
  radial-gradient(circle at 14% 22%,#fff 0 1.6px,transparent 2.6px),radial-gradient(circle at 86% 16%,#fff 0 2px,transparent 3.2px),radial-gradient(circle at 78% 52%,#fff 0 1.5px,transparent 2.4px),radial-gradient(circle at 22% 58%,#fff 0 2px,transparent 3px);animation:scintille363 1.9s ease-in-out infinite alternate}
 .titre363{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 -4px;font-size:22px;line-height:1;color:#fff;text-shadow:0 2px 0 #250e66,0 0 4px #250e66}
 .titre363 img{width:32px;height:32px}
+.paiement401{grid-column:1/-1;justify-self:center;align-self:start;color:#1b4162;background:#ffffffef;border:1px solid #d5ba7b;border-radius:20px;font-size:13px;line-height:1.2;padding:5px 13px;text-align:center}
+.b363 .vitrine363 button[data-a^="achat-store-"]:disabled:not(.pris357),.b363 .fiche364 .achat364.attente401:disabled{opacity:.79;filter:grayscale(.85)}
 .liens363{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;color:#e6f3ff;font-size:12px}
 .lien363{min-height:44px;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 1px #0006}
 @keyframes flotte363{50%{transform:translateY(-4px) scale(1.03)}}
@@ -50615,7 +50948,9 @@ ${cssAppui388}
   const topic=String(t).startsWith('ranch/')?String(t).slice(6):'';
   if(t==='offer')onglet='offres';reload();choose(topic?'ranch':t);
   if(topic){const cat=V332Gear.list.find(g=>g.t===topic);if(cat){group=cat.group;paint()}}
-  q('.frame>.x').focus({preventScroll:true});if(ouverture386)Mouvement386.entrer(q('.frame'),true);return true
+  q('.frame>.x').focus({preventScroll:true});if(ouverture386)Mouvement386.entrer(q('.frame'),true);
+  if(ouverture386&&mode==='shop'&&vWebShop())Web401.actualiser();
+  return true
  }
  function stopQueue(){io?.disconnect();cancelAnimationFrame(raf);raf=0}
  function close(){
@@ -50824,12 +51159,13 @@ ${cssAppui388}
   const pack=(it,o={})=>{
    if(!it)return '';const [,effet]=[0,it.effect||''],pris=it.owned;
    const relief=cristaux382.pack(it)?' joaillerie382 '+it.access331:it.access331==='pass'?' prime382':'';
-   return `<article class="pack363 ${o.c||''}${relief}${pris?' pris363':''}">${o.ruban&&!pris?'<em class="ruban363 '+(o.rouge?'rouge363':'')+'">'+o.ruban+'</em>':''}${button('fiche-'+it.id,`<span class="halo363"></span><span class="art">${cristaux382.art(it,file(it)||dessin390('gift',art.gift))}</span><span class="nom363"><strong>${escape(o.nom||it.name)}</strong>${o.texte!==''?'<small>'+escape(o.texte||effet)+'</small>':''}</span>`,'peek','Détails · '+it.name)}${button('achat-'+it.id,pris?'✓ Actif':escape(it.label),'prix363'+(pris?' pris357':''),(pris?'Actif · ':'Acheter ')+it.name+' '+it.label,pris?'disabled':'')}<i class="eclats363" aria-hidden="true"></i></article>`
+   return `<article class="pack363 ${o.c||''}${relief}${pris?' pris363':''}">${o.ruban&&!pris?'<em class="ruban363 '+(o.rouge?'rouge363':'')+'">'+o.ruban+'</em>':''}${button('fiche-'+it.id,`<span class="halo363"></span><span class="art">${cristaux382.art(it,file(it)||dessin390('gift',art.gift))}</span><span class="nom363"><strong>${escape(o.nom||it.name)}</strong>${o.texte!==''?'<small>'+escape(o.texte||effet)+'</small>':''}</span>`,'peek','Détails · '+it.name)}${button('achat-'+it.id,pris?'✓ Actif':escape(it.label),'prix363'+(pris?' pris357':''),(pris?'Actif · ':'Acheter ')+it.name+' '+it.label,pris||achatBloque401()?'disabled':'')}<i class="eclats363" aria-hidden="true"></i></article>`
   };
   const ECHANGES=[[25,0,'Poignée d’or',''],[80,.1,'Sac d’or','+10 %'],[250,.25,'Coffre d’or','+25 %']];
   function vitrine(){
    const de=k=>native.find(i=>i.id==='store-'+k);let h='';
    grid.className='grid vitrine363';restore331.hidden=true;list=shown=[];
+   if(vWebShop())h+='<div role="status" class="paiement401">'+mentionWeb401()+'</div>';
    if(onglet==='offres'){
     if(!estateTrial&&cadeaux391()){
      const ok=cadeauPret(),d=village352.clock();
@@ -50838,8 +51174,9 @@ ${cssAppui388}
     h+=pack(de('legendary'),{c:'large363 or363c phare363',ruban:'MEILLEURE OFFRE',rouge:1,nom:'Pack légendaire',texte:'1 000 000 d’or, une tenue, une machine, un animal'});
     h+=pack(de('x2'),{c:'bleu363',ruban:'×2',texte:'Pour toujours'})+pack(de('x5'),{c:'violet363c phare363',ruban:'POPULAIRE',rouge:1,texte:'Pour toujours'});
     h+=pack(de('pass'),{c:'or363c',nom:'Pass Premium',texte:'50 récompenses Or'})+pack(de('noAds'),{c:'vert363',nom:'Sans pub',texte:'Pour toujours'});
+    if(vWebShop())h+=pack(de('speed3'),{c:'large363 bleu363',texte:'Turbo permanent'});
     if(!estateTrial)h+=button('onglet-defrichage','<img alt="" src="'+Defriche382.src('defrichage')+'"> Outils de défrichage','boisAcces382');
-    h+='<div class="liens363">'+button('achat-store-restore',svg('compass')+'Restaurer les achats','lien363')+(Commerce331.preview()?'<small>Achats simulés</small>':'')+'</div>'
+    h+='<div class="liens363">'+button('achat-store-restore',svg('compass')+'Restaurer les achats','lien363','',achatBloque401()?'disabled':'')+(Commerce331.preview()?'<small>Achats simulés</small>':'')+'</div>'
    }else{
     h+='<h2 class="titre363" data-r="gemmes">'+icon('gem')+'Gemmes</h2>';
     h+=pack(de('g120'),{c:'violet363c',nom:'120',texte:''})+pack(de('g550'),{c:'violet363c phare363',ruban:'POPULAIRE',rouge:1,nom:'550',texte:''})+pack(de('g1400'),{c:'violet363c',nom:'1 400',texte:''})+pack(de('g3500'),{c:'violet363c phare363',ruban:'MEILLEURE OFFRE',nom:'3 500',texte:''});
@@ -50905,7 +51242,7 @@ ${cssAppui388}
   q('.loc').innerHTML=`Page ${page+1} / ${total}<i style="--p:${(page+1)*100/total}%"></i>`;
   q('.loc').disabled=total===1;
   restore331.hidden=true;
-  if(!restore331.hidden)restore331.firstChild.textContent=Commerce331.preview()?'Simulation · prix indicatifs':vHas('iap')?(Object.keys(vPrices).length?'App Store':'Prix indicatifs'):'Prix indicatifs · app requise';
+  if(!restore331.hidden)restore331.firstChild.textContent=vWebShop()?mentionWeb401():Commerce331.preview()?'Simulation · prix indicatifs':vHas('iap')?(Object.keys(vPrices).length?'App Store':'Prix indicatifs'):'Prix indicatifs · app requise';
    grid.classList.remove('vitrine363');grid.classList.toggle('defense363',tab==='defense');
     grid.innerHTML=(list.length&&!group&&!search.value?bilan364():'')+shown.map((it,i)=>{return (tab==='paths'&&i===8?'<div class="chemin382">Clôtures et haies · Prix par élément</div>':'')+carte363(it,i)
   }).join('')||`<div class="empty">${icon('chest')}${source.length?'Aucun résultat':ranch===2?'Ta réserve est vide':mode==='storage'?'Le rangement est vide':mode==='placed'?'Aucun objet dans cet espace':'Aucun article disponible'}${button('reset',source.length?'Effacer les filtres':ranch===2?'Voir les équipements':'Retour à la déco','apply')}</div>`;
@@ -51006,6 +51343,7 @@ ${cssAppui388}
  }
  const mention364=it=>{
   if(it.tab!=='offer'||!it.access331||it.owned)return '';
+  if(vWebShop())return mentionWeb401();
   return Commerce331.preview()?'Simulation, aucun paiement réel':!vHas('iap')?'Prix indicatif. Achat depuis l’app':''
  };
  function achat364(it){
@@ -51047,7 +51385,7 @@ ${cssAppui388}
   ${it.niveau359!=null?'<span class="pips363 grand364" aria-label="Niveau '+it.niveau359+' sur 5">'+[0,1,2,3,4].map(k=>'<i class="'+(k<it.niveau359?'on':'')+'"></i>').join('')+'</span>':''}
   ${puces.length?'<div class="puces364">'+puces.map(p=>'<span>'+(p.startsWith('<b>')?p:escape(p))+'</span>').join('')+'</div>':''}
   ${!inspect&&it.base&&mode==='shop'?'<div class="rates">'+bar(it.tier,false)+'</div>':''}
-  ${inspect?'':button('confirm',label,'achat364 '+style,(it.verbe359||'Choisir')+' '+it.name,style==='pris364'?'disabled':tarif391(it,label,style))}${petit?'<small class="petit364">'+petit+'</small>':''}</div>`,'fiche364 f-'+teinte364(it),cat);
+  ${inspect?'':button('confirm',label,'achat364 '+style+(it.access331&&achatBloque401()?' attente401':''),(it.verbe359||'Choisir')+' '+it.name,style==='pris364'||it.access331&&achatBloque401()?'disabled':tarif391(it,label,style))}${petit?'<small class="petit364">'+petit+'</small>':''}</div>`,'fiche364 f-'+teinte364(it),cat);
   spin={it,mesh:null,canvas:q('.viewer canvas'),...saved};
   try{
    if(vivant||it.tool331){spin.mesh=it.build();if(vivant)turn()}
@@ -51072,7 +51410,7 @@ ${cssAppui388}
   if(it.locked){say(it.locked);return}
   if(it.gear332){window.V332Ranch.choose(it,close,say);return}
   if(it.access331){
-   if(it.owned||!vHas('iap')&&!Commerce331.preview()||vBusy||estateTrial||offline||loadingFarm){say(Commerce331.note(it.access331));return}
+   if(it.owned||(vWebShop()?achatBloque401():!vHas('iap')&&!Commerce331.preview())||vBusy||estateTrial||offline||loadingFarm){say(Commerce331.note(it.access331));return}
   }
   if(it.base){
    if(!ed){say('Ouvrez un espace de décoration');return}
@@ -51164,7 +51502,42 @@ ${cssAppui388}
   }
  });
  for(const evt of ['pointerdown','pointermove','pointerup','click','touchstart','touchend','wheel','keydown'])el.addEventListener(evt,e=>e.stopPropagation());
- const api={open,close,bind,inspect337,vol382,actualiserPrix,
+ function actualiserAchats401(){
+  if(!vWebShop()||container.hidden||container.hasAttribute('data-inspect337'))return;
+  const bloque=achatBloque401(),message=mentionWeb401();
+  const indicateur=grid.querySelector('.paiement401');
+  if(indicateur)indicateur.textContent=message;
+  Commerce331.rows(ligne=>{
+   const it=native.find(n=>n.id===ligne.id);
+   if(!it)return;
+   // Conserver l’action qui revalide le produit au moment du toucher.
+   it.owned=ligne.owned;it.label=ligne.label;it.description=ligne.description;
+   const b=grid.querySelector('[data-a="achat-'+it.id+'"]');
+   if(b){
+    b.disabled=bloque||it.owned;
+    if(it.access331!=='restore'){
+     b.classList.toggle('pris357',it.owned);
+     b.textContent=it.owned?'✓ Actif':it.label;
+     b.setAttribute('aria-label',(it.owned?'Actif · ':'Acheter ')+it.name+' '+it.label);
+     const card=b.closest('.pack363');
+     card?.classList.toggle('pris363',it.owned);
+     const ruban=card?.querySelector('.ruban363');if(ruban)ruban.hidden=it.owned
+    }
+   }
+   if(!layer.hidden&&spin?.it?.id===it.id){
+    const confirmer=box.querySelector('[data-a="confirm"]'),info=box.querySelector('.petit364');
+    if(confirmer){
+     const [label,style]=achat364(it);
+     confirmer.disabled=bloque||it.owned;
+     confirmer.className='achat364 '+style+(bloque?' attente401':'');
+     confirmer.innerHTML=label
+    }
+    if(info)info.textContent=it.owned?'Cet avantage est déjà actif':message
+   }
+  });
+  actualiserPrix()
+ }
+ const api={open,close,bind,inspect337,vol382,actualiserPrix,actualiserAchats401,message401:say,
   get piece385(){return sac393},
   get gemme382(){return cristaux382.src()},
   get cristal382(){return !container.hidden&&!container.hasAttribute('data-inspect337')?cristaux382.src():null},
@@ -52031,7 +52404,7 @@ window.Ferme398=(()=>{
   }
   session=null;ouverture();last=0;
   if(state.consent394)Reseau372.connecter(true);
-  if(vHas('iap'))vRefreshStore();
+  if(vHas('iap')||vWebShop())vRefreshStore();
   toast('Retour sur ta ferme')
  }
  function pause(){const s=session;if(s&&!s.fin&&!s.transition&&!s.pause){s.pause=true;demander(s)}}
@@ -54742,6 +55115,7 @@ const Commerce331=(()=>{
    if(loadingFarm||offline)return 'Attends la fin du chargement de la ferme.';
    if(vBusy)return 'Une autre demande est en cours.';
    if(!restore&&paid(k))return 'Cet avantage est déjà actif.';
+   if(vWebShop())return mentionWeb401();
    if(preview())return restore?'Achats simulés de ce navigateur.':'Prix indicatif. Simulation sans paiement réel.';
    if(!vHas('iap'))return restore?'Ouvre la version reliée à l’App Store pour restaurer tes achats.':'Prix indicatif. Ouvre la version reliée à l’App Store pour acheter.';
    if(!restore&&!nativePrice(k))return 'Prix indicatif. Le montant de l’App Store sera affiché avant confirmation.';
@@ -54749,6 +55123,7 @@ const Commerce331=(()=>{
  }
  async function request(k){
    if(!content[k])return;
+   if(vWebShop())return vPurchase(k);
    if(estateTrial||loadingFarm||offline||vBusy||k!=='restore'&&paid(k)||!preview()&&!vHas('iap')){toast(note(k));return}
    if(vHas('iap')&&k!=='restore'&&!nativePrice(k)){
     await vRefreshStore();
@@ -54761,7 +55136,7 @@ const Commerce331=(()=>{
  function rows(push){
    for(const [k,[nomBase,effect,details]] of Object.entries(content)){
      const name=k.startsWith('coins')?bShopCatalog[k][0]:nomBase;
-   if(k==='speed3'&&!paid(k))continue;
+   if(k==='speed3'&&!paid(k)&&!vWebShop())continue;
      const restore=k==='restore',gems=k[0]==='g',coins=k.startsWith('coins'),got=!restore&&paid(k);
      const label=restore?'Restaurer':got?'Actif ✓':price(k);
      const text=details||name+' ajoutées au solde. Pack consommable.';
@@ -61874,7 +62249,7 @@ v32bPassPage = function(){
   '<div class="v322Final"><span class="v322FinalArt">' + v322RwArt(last.prem, true) + '</span><div><small>Récompense finale · Palier ' + max + '</small><b>Tracteur Royal Doré</b><span>+ 500 gemmes · réservé au Pass Or</span></div></div>' +
   '<div class="v322Gold' + (prem ? ' on' : '') + '"><span class="v322Rays"></span>' + v322Img('crown', 'v322GoldCrown') +
   '<div class="v322GoldTx"><b>PASS OR</b><ul><li>' + v322Img('chest') + 'Récompenses Or à chaque palier</li><li>' + v322Img('crown') + 'Skins & Tracteur doré exclusifs</li><li>' + v322Img('boost') + 'Boosts de revenus permanents</li></ul></div>' +
-  (prem ? '<span class="v322On">' + v322Img('xpstar') + 'ACTIF</span>' : '<button class="v322Btn gold" data-act="v32bBuyPass"><span>Activer</span><small>'+safeName(Commerce331.price('pass'))+'</small></button>') + '</div>';
+  (prem ? '<span class="v322On">' + v322Img('xpstar') + 'ACTIF</span>' : '<button class="v322Btn gold" data-act="v32bBuyPass" '+(achatBloque401()?'disabled':'')+'><span>'+(achatBloque401()?mentionWeb401():'Activer')+'</span><small>'+safeName(Commerce331.price('pass'))+'</small></button>') + '</div>';
  const tabs = '<div class="v322Tabs"><button class="v322Tab' + (v321Tab === 'rw' ? ' on' : '') + '" onclick="event.stopPropagation();v321SetTab(\'rw\')">' + v322Img('chest') + '<span>Récompenses</span>' + (ready.length ? '<i>' + ready.length + '</i>' : '') + '</button>' +
   '<button class="v322Tab' + (v321Tab === 'def' ? ' on' : '') + '" onclick="event.stopPropagation();v321SetTab(\'def\')">' + v322Img('xpstar') + '<span>Défis</span>' + (defReady ? '<i>' + defReady + '</i>' : '') + '</button></div>';
  let body = '';
@@ -62188,7 +62563,12 @@ window.v323Pass = function v323Pass(host, model, emit) {
   // Le prix peut changer pendant un défilement. Conserver les lignes et leurs images.
   function setPrice397(btn) {
     const ok = state.purchasable !== false;
-    const label = state.priceLoading ? 'Chargement…' : ok ? 'Activer' : vHas('iap') ? 'Prix indisponible' : 'App iOS requise';
+    const web=vWebShop();
+    const label = state.priceLoading ? 'Chargement…' : ok ? 'Activer' : web ? mentionWeb401() : vHas('iap') ? 'Prix indisponible' : 'App iOS requise';
+    if(web){
+      btn.classList.toggle('blocage401',!ok);
+      btn.title=ok?mentionWeb401()+' · Mois en cours, sans renouvellement automatique':label
+    }
     btn.replaceChildren(el('span', '', label));
     if (ok && state.price) btn.append(el('span', 'v325-cost', state.price));
     btn.disabled = !ok || !!state.busy;
@@ -63235,7 +63615,7 @@ function ciel386(pierre){
        play.disabled=!!m.busy||!m[k]||!!d.disabled;
        card.append(icon(k),node('strong','',name),node('small','',d.description||(!m[k]?'Indisponible':'')),play);list.append(card)
      }
-     body.append(button('mode.camera349','Réglages','v323-more',null,'Réglages'),list,node('p','version356','Idle Farmer · Domaines v4.00'))
+     body.append(button('mode.camera349','Réglages','v323-more',null,'Réglages'),list,node('p','version356','Idle Farmer · Domaines v4.01'))
    }
    // Les coordonnées de départ sont celles du viewport, en pixels CSS.
    const fx=new Set();
@@ -63350,20 +63730,20 @@ window.v323ConnectV3 = function v323ConnectV3(config) {
     return {id:s.id,season:vSeasonName(),ends:'Fin le '+vSeasonEnd(),
       level,xp:s.points-before,goal:(vTiers[level]?.[0]??before)-before,unit:'pts',
       premium:vPremium(),price:vPrice('pass'),busy:vBusy,
-      purchasable:!estateTrial&&(!vNative()||vHas('iap')),claimAll:false,
+      purchasable:!achatBloque401()&&!estateTrial&&(!vNative()||vHas('iap')),claimAll:false,
       tiers:vTiers.map((_,i)=>({level:i+1,gold:lot(i,2),free:lot(i,1)})),
       challenges:tasks().map((t,id)=>t&&({id,label:t.name,current:t.count,
         goal:t.total,xp:vMission(id).pass,claimed:!!t.done,ready:t.ok})).filter(Boolean)};
   }
   function modelShop() {
-    const demo=!vNative(),locked=estateTrial||!demo&&!vHas('iap');
-    return {busy:vBusy,restore:!locked,status:estateTrial?'En visite':locked?'Boutique indisponible':
+    const web=vWebShop(),demo=!vNative()&&!web,locked=web?achatBloque401():estateTrial||!demo&&!vHas('iap');
+    return {busy:vBusy,restore:!locked,status:web?mentionWeb401():estateTrial?'En visite':locked?'Boutique indisponible':
       demo?'Simulation sans paiement':'App Store',
       offers:Object.entries(bShopCatalog).map(([id,item])=>({
         id,name:item[0].replace('Speed ×','Vitesse x'),
         icon:({pass:'crown',speed3:'lightning',legendary:'chest',noAds:'medal'})[id]||'bag',
         description:id==='pass'?'Fin le '+vSeasonEnd():id==='legendary'?fmt(item[2])+' pièces':'',
-        price:locked?'Indisponible':demo?'Tester':vPrice(id),owned:bIsPaid(id),disabled:locked
+        price:web?vPrice(id):locked?'Indisponible':demo?'Tester':vPrice(id),owned:bIsPaid(id),disabled:locked
       }))};
   }
   async function emit(key,p) {
@@ -63616,17 +63996,23 @@ window.v323ConnectV3 = function v323ConnectV3(config) {
     const noAds = !!(typeof bIsPaid === 'function' && bIsPaid('noAds'));
     const speed3 = !!(typeof bIsPaid === 'function' && bIsPaid('speed3'));
     return {
-      status: fmt(state.money) + ' pièces · ' + fmt(state.gems ?? 60) + ' gemmes',
+      status: fmt(state.money) + ' pièces · ' + fmt(state.gems ?? 60) + ' gemmes'+(vWebShop()?' · '+mentionWeb401():''),
       busy: false,
-      restore: true,
+      restore: !achatBloque401(),
       offers: [
         { id: 'deco_326', icon: 'chest', name: 'Déco 3D · 5 raretés', description: '610 modèles · 3 050 variantes · 5 raretés', price: 'Ouvrir', owned: false, disabled: false },
         { id: 'build_catalog', icon: 'barn', name: 'Bâtiments & Matériel', description: 'Construire, tracteurs, skins & roue', price: 'Ouvrir', owned: false, disabled: false },
         { id: 'gold_bag', icon: 'bag', name: "Bourse d'or", description: '1 000 pièces · 20 gemmes', price: '20 gemmes', owned: false, disabled: (state.gems ?? 60) < 20 },
+        ...(vWebShop()?Object.entries(bShopCatalog).map(([id,k])=>({
+          id,icon:id==='pass'?'crown':id[0]==='g'?'gem':id==='speed3'?'lightning':id==='legendary'?'chest':'bag',
+          name:k[0],description:mentionWeb401(),price:Commerce331.price(id),
+          owned:id==='pass'?prem:id==='noAds'?adfree331():bIsPaid(id),disabled:achatBloque401()
+        })):[
         { id: 'gem_pack', icon: 'gem', name: 'Pack Gemmes', description: '500 gemmes', price: '4,99 €', owned: false, disabled: false },
         { id: 'royal_chest', icon: 'chest', name: 'Coffre royal', description: '5 000 pièces + 150 gemmes', price: '7,99 €', owned: false, disabled: false },
         { id: 'pass_gold', icon: 'crown', name: 'Pass Or', description: 'Ferme en fête · 50 paliers Or', price: prem ? 'Actif' : Commerce331.price('pass'), owned: prem, disabled: prem },
         { id: 'noAds', icon: 'medal', name: 'Sans pub', description: 'Retire les interstitielles', price: noAds ? 'Actif' : Commerce331.price('noAds'), owned: noAds, disabled: noAds }
+        ])
       ]
     };
   }
