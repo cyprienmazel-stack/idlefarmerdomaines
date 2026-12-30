@@ -6768,6 +6768,24 @@ html body #panel[data-page="paLocker"]:has(.paWrap:not(.paFirst)) #list .paWrap 
 }
 
 </style>
+<style id="champs405">
+#fieldTimers405{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2;user-select:none;-webkit-user-select:none}
+#fieldTimers405[hidden],#fieldTimers405 span[hidden]{display:none!important}
+#fieldTimers405 span{
+ position:absolute;left:0;top:0;width:max-content;white-space:nowrap;box-sizing:border-box;
+ display:flex;align-items:center;gap:4px;padding:3px 8px 4px 5px;
+ font:800 12px/1.1 V323Fredoka,Prairie,system-ui,sans-serif;font-variant-numeric:tabular-nums;
+ color:#fffef0;text-shadow:0 1px 1px #0f172a;border:1.5px solid #ffdc83;border-radius:20px;
+ background:linear-gradient(#385884,#182c51);box-shadow:0 1px 3px #24180285,inset 0 1px #ffffff38
+}
+#fieldTimers405 span::before{content:"";width:11px;height:11px;border:1px solid #ffedac;border-radius:50%;box-sizing:border-box;
+ background:linear-gradient(#71411a,#71411a) 50% 25%/1.5px 4px no-repeat,linear-gradient(#71411a,#71411a) 72% 54%/3.5px 1.5px no-repeat,linear-gradient(#fff9bb,#ffbf40)}
+#fieldTimers405[dir="rtl"] span{padding:3px 5px 4px 8px}
+#actions344 .cell344.temps405 .num344{inset:5% 1% auto;display:block;text-align:center;line-height:1.1;font-size:calc(var(--u)*.173);font-variant-numeric:tabular-nums;white-space:pre}
+#actions344 .cell344.temps405 .pic344{top:24%;width:43%;height:43%}
+#actions344 .cell344.temps405.long405 .pic344{top:40%;width:29%;height:29%}
+@media(min-width:950px){#fieldTimers405 span{font-size:13px}}
+</style>
 </head><body><div id="charge372" role="progressbar" aria-label="Chargement d’Idle Farmer · Domaines" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 <style>
 /* v3.80 • Trois zones indépendantes. Le décor se prolonge au-delà du cadre
@@ -16464,7 +16482,7 @@ function workDone(j){window.Ferme398?.signaler('Travail terminé');
  switch(j.k){
  case 'seme':window.Village356?.compter('semer');grow(o,j.crop);msg='Semis terminé';break;
  case 'labour':o.stage='bare';o.previous=o.previous||o.crop;o.crop=null;o.watered=false;msg='Labour terminé · Sol prêt à semer';Son350.play('plow');break;
- case 'fert':o.fert=true;msg='Sol enrichi · +4';break;
+ case 'fert':o.fert=true;msg=Champs405.mot(2);break;
  case 'moisson':n+=window.Village356?.extra(o.crop,n)||0;j.load=[o.crop,n];window.Village356?.compter('recolter',n);window.Defis370?.compter('recolter',n);cut();if(o.crop==='ble')o.stage='straw';msg='+'+n+' '+cultures[o.crop][0].toLowerCase()+' • en route';break;
  case 'paille':msg=rollsOn(o,j);break;
  case 'pickup':{
@@ -17407,7 +17425,6 @@ const place389=(()=>{
  let rectangles=[],g=0,d=0,h=0,b=0,pret=false;
  function mesurer(){
   rectangles=[];
-  if(innerWidth<=innerHeight)return;
   const s=getComputedStyle(document.body),px=k=>parseFloat(s.getPropertyValue(k))||0;
   g=px('--g389')+4;d=innerWidth-px('--d389')-4;h=px('--h389')+4;b=innerHeight-px('--b389')-4;
   for(const el of document.querySelectorAll('#v323 .v323-top button,#v323 .v323-dock:not(:empty),#hud>.bord342,#pfScene .pfPad,#actions344,#poste354,#jules379')){
@@ -17433,8 +17450,8 @@ const place389=(()=>{
   if(pads)obs.observe(pads,{attributes:true,attributeFilter:['class']});
   addEventListener('resize',mesurer,{passive:true});attacher()
  }
- function libre(x,y,rx,ry){
-  if(innerWidth<=innerHeight)return true;
+ function libre(x,y,rx,ry,champ=false){
+  if(!champ&&innerWidth<=innerHeight)return true;
   if(!pret&&'ResizeObserver' in window)installer();
   if(!pret)return true;
   if(x-rx<g||x+rx>d||y-ry<h||y+ry>b)return false;
@@ -18279,9 +18296,9 @@ function action(o){
  if(o.t==='field'){
  if(o.bales)return ['Ramasser · '+countBales332(o.bales.count),'work:pickup'];
  if(s==='bare')return ['Cultiver','field'];
- if(s==='grow')return [cultures[c][0]+' · '+wait(o),'field'];
+ if(s==='grow')return [cultures[c][0]+' · '+Champs405.texte(o),'field'];
  if(s==='ripe')return c==='ble'?[state.tractor?'Moissonner':'Récolter','work:moisson']:c==='herbe'?['Faucher','work:fauche']:['Récolter','field'];
- if(s==='turned')return ['Séchage · '+wait(o),'field'];
+ if(s==='turned')return ['Séchage · '+Champs405.texte(o),'field'];
  return {stubble:['Labourer','work:labour'],straw:['Paille','field'],cut:['Herbe coupée','field'],rake:o.dried?['Presser le foin','work:presse']:['Enrubanner','work:enrub'],dry:['Andainer','work:rake']}[s]
  }
  return [types[o.t][0],recipes[o.t]?'produce':herd[o.t]?'animals':{barn:'market',pit:'pit',garage:'motor',hay:'market',silo:'market'}[o.t]||'edit']
@@ -21200,12 +21217,12 @@ function plotTasks(o){
  if(o.bales)return '<div class="statusline">'+symbol(o.bales.kind)+' '+bundleName(o.bales)+'</div>'+btn('work:pickup','Ramasser les bottes','green',state.tractor?'tractor':'paille');
  let ready=s==='ripe'&&k!=='herbe',qty=ready?fieldYield(o,state.tractor&&!window.V331Tools?.manualMode()?preferred('moisson'):'manual'):0;
  let h=panelHead(({stubble:'Après la récolte',straw:'Paille au sol',turned:'Herbe coupée',cut:'Herbe coupée',dry:'Foin sec',rake:o.dried?'Foin en andains':'Herbe en andains'})[s]||(k?cultures[k][0]:'Choisir les semis'));
- if(s==='bare')return h+pcPage(o)+(o.fert?'<b>Sol enrichi · +4</b>':btn('work:fert','Fertiliser · '+(state.stock.fumier>=2?'2 fumier':'30'),'','leaf'));
+ if(s==='bare')return h+pcPage(o)+(o.fert?'<b translate="no">✅ '+Champs405.mot(0)+'</b>':btn('work:fert','Fertiliser · '+(state.stock.fumier>=2?'2 fumier':'30'),'','leaf'));
  if(s==='grow'||s==='turned'){
- h+='<div class="statusline">'+symbol(k)+' '+(s==='grow'?'Croissance':'Séchage')+' · '+wait(o)+meter(s==='grow'?progress(o):1-(o.end-state.time)/(rain()?48:15),1)+'</div>';
- if(s==='grow')h+=btn('waterfield',o.watered?'Irrigué':'Arroser · 12','green','eau',o.watered||cher363(12))
+ h+='<div class="statusline">'+symbol(k)+' '+(s==='grow'?'Croissance':'Séchage')+' · '+Champs405.texte(o)+meter(s==='grow'?progress(o):1-(o.end-state.time)/(rain()?48:15),1)+'</div>';
+ if(s==='grow')h+=btn('waterfield',o.watered?'✅ '+Champs405.mot(1):'Arroser · 12','green','eau',o.watered||cher363(12))
  }else{
- let actions={stubble:[['labour','tools','Labourer','Préparer le sol']],straw:[['paille','paille','Presser',bundlePlan('paille',o).count+' bottes de paille'],['broie','leaf','Enfouir','Sol enrichi · +4']],cut:[['fane','sun','Faner','Foin'],['rake','balle','Andainer','Enrubannage'],['ensile','ensilage','Ensiler','Silo']],rake:[o.dried?['presse','foin','Presser',bundlePlan('presse',o).count+' bottes de foin']:['enrub','balle','Enrubanner',bundlePlan('enrub',o).count+' bottes']],dry:[['rake','foin','Andainer','Herbe sèche']],ripe:k==='herbe'?[['fauche','leaf','Faucher','Prairie']]:[['moisson',k,state.tractor?'Récolter':'Récolte manuelle','+'+qty+' unités'],...(k==='mais'?[['ensile','ensilage','Ensiler','Silo']]:[])]}[s];
+ let actions={stubble:[['labour','tools','Labourer','Préparer le sol']],straw:[['paille','paille','Presser',bundlePlan('paille',o).count+' bottes de paille'],['broie','leaf','Enfouir','']],cut:[['fane','sun','Faner','Foin'],['rake','balle','Andainer','Enrubannage'],['ensile','ensilage','Ensiler','Silo']],rake:[o.dried?['presse','foin','Presser',bundlePlan('presse',o).count+' bottes de foin']:['enrub','balle','Enrubanner',bundlePlan('enrub',o).count+' bottes']],dry:[['rake','foin','Andainer','Herbe sèche']],ripe:k==='herbe'?[['fauche','leaf','Faucher','Prairie']]:[['moisson',k,state.tractor?'Récolter':'Récolte manuelle','+'+qty+' unités'],...(k==='mais'?[['ensile','ensilage','Ensiler','Silo']]:[])]}[s];
  h+='<div class="picks">'+actions.map(([a,i,name,info],j)=>{
  let c=choice('work:'+a,i,name,info);
  return j===0&&actions.length<3?c.replace('class="pick"','class="pick harvestPick"'):c
@@ -24343,6 +24360,195 @@ const Equipe357=(()=>{
  // Les bulles sont projetées depuis le toit et restent à taille tactile au zoom.
 const bubbleLayer=document.createElement('div'),signs=new Map(),loot=[];
 bubbleLayer.id='signs';document.body.insertBefore(bubbleLayer,el('hud'));
+/* 4.05 · Indications de parcelle. Cet état d'affichage n'entre jamais dans la partie. */
+const Champs405=(()=>{
+ const langues={
+  fr:['Fertilisé','Arrosé','Champ fertilisé','Champ arrosé','Temps','h','min','s'],
+  en:['Fertilized','Watered','Field fertilized','Field watered','Time','h','min','s'],
+  es:['Fertilizado','Regado','Campo fertilizado','Campo regado','Tiempo','h','min','s'],
+  'pt-BR':['Adubado','Regado','Campo adubado','Campo regado','Tempo','h','min','s'],
+  de:['Gedüngt','Bewässert','Feld gedüngt','Feld bewässert','Zeit','Std.','Min.','Sek.'],
+  it:['Concimato','Irrigato','Campo concimato','Campo irrigato','Tempo','h','min','s'],
+  ru:['Удобрено','Полито','Поле удобрено','Поле полито','Время','ч','мин','с'],
+  tr:['Gübrelendi','Sulandı','Tarla gübrelendi','Tarla sulandı','Süre','sa','dk','sn'],
+  pl:['Nawożone','Podlane','Pole nawożone','Pole podlane','Czas','godz.','min','s'],
+  nl:['Bemest','Bewaterd','Veld bemest','Veld bewaterd','Tijd','u','min','s'],
+  ar:['مُسمَّد','مَرويّ','تم تسميد الحقل','تم ريّ الحقل','الوقت','س','د','ث'],
+  hi:['खाद दी गई','सिंचित','खेत में खाद दी गई','खेत की सिंचाई हुई','समय','घं','मि','से'],
+  id:['Dipupuk','Disiram','Lahan sudah dipupuk','Lahan sudah disiram','Waktu','j','mnt','dtk'],
+  vi:['Đã bón phân','Đã tưới','Đã bón phân cho ruộng','Đã tưới ruộng','Thời gian','giờ','phút','giây'],
+  th:['ใส่ปุ๋ยแล้ว','รดน้ำแล้ว','ใส่ปุ๋ยในแปลงแล้ว','รดน้ำในแปลงแล้ว','เวลา','ชม.','น.','วิ.'],
+  ja:['施肥済み','水やり済み','畑に肥料をまきました','畑に水をやりました','残り時間','時間','分','秒'],
+  ko:['비료 완료','물 주기 완료','밭에 비료를 줬어요','밭에 물을 줬어요','남은 시간','시간','분','초'],
+  'zh-Hans':['已施肥','已浇水','农田已施肥','农田已浇水','剩余时间','小时','分','秒'],
+  'zh-Hant':['已施肥','已澆水','農田已施肥','農田已澆水','剩餘時間','小時','分','秒'],
+  uk:['Удобрено','Полито','Поле удобрено','Поле полито','Час','год','хв','с']
+ };
+ const langue=()=>window.IF404?.lang||'fr',mot=i=>(langues[langue()]||langues.en)[i];
+ function format(n){
+  const [,,,,,h,m,s]=langues[langue()]||langues.en;
+  const pad=x=>String(x).padStart(2,'0'),v=Math.floor(n/60);
+  const sep=/^(ja|ko|zh-)/.test(langue())?'':' ';
+  const t=(v>=60?Math.floor(v/60)+sep+h+' ':'')+(v?(v>=60?pad(v%60):v)+sep+m+' ':'')+(v?pad(n%60):n)+sep+s;
+  return langue()==='ar'?t.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):t
+ }
+ // Les échéances sont en secondes simulées. La potion ne double que la pousse.
+ // Décompter la durée exacte de chevauchement avec le Turbo, y compris à son expiration.
+ function secondes(o){
+  let r=o.end-state.time;if(!(r>0))return 0;
+  const now=maintenant394(),turbo=qLifetime()?Infinity:vitesse394(now)===3?Math.max(0,(state.v2.fastUntil-now)/1000):0;
+  if(o.stage==='grow'&&!estateTrial&&!window.voisins338?.world){
+   const boost=Boosts376.reste('moisson')/1000;
+   r-=Math.min(r/2,boost+2*Math.min(boost,turbo))
+  }
+  return Math.max(1,Math.ceil((r<=3*turbo?r/3:r-2*turbo)-1e-7))
+ }
+ const heures=new WeakMap();
+ // Horloge commune au bouton, aux parcelles d'un groupe et aux fiches.
+ let cadence=0;
+ function lire(o,ms){
+  let h=heures.get(o);
+  if(!h){h={};heures.set(o,h)}
+  if(ms>=cadence)cadence=ms+1000;
+  const lang=langue(),fast=state.v2?.fastUntil,boost=state.boosts376?.f?.moisson;
+  if(h.next!==cadence||h.lang!==lang||h.st!==o.stage||h.crop!==o.crop||h.eau!==o.watered||
+     h.fast!==fast||h.boost!==boost||h.fin!==o.end&&!(boost>Date.now())||o.end<=state.time||state.time<h.t){
+   const n=secondes(o);
+   if(n!==h.n||lang!==h.lang)h.label=format(n);
+   h.n=n;h.lang=lang;h.t=state.time;h.fin=o.end;h.eau=o.watered;h.st=o.stage;
+   h.crop=o.crop;h.fast=fast;h.boost=boost;h.next=cadence
+  }
+  return h
+ }
+ const texte=o=>lire(o,performance.now()).label;
+ const couche=document.createElement('div'),registres=new Map(),bulles=new Map();
+ couche.id='fieldTimers405';couche.translate=false;couche.setAttribute('aria-hidden','true');
+ bubbleLayer.after(couche);
+ let groupes=[],prochain=0,lang='',avant=null;
+ const actif=o=>o.t==='field'&&!unavailable(o)&&!o.bales&&(o.stage==='grow'||o.stage==='turned')&&o.end>state.time;
+ // Seules la géométrie des parcelles et leur disposition déterminent les voisins.
+ function relever(ms){
+  const langueActuelle=langue();
+  let forme=false,changer=langueActuelle!==lang;
+  if(changer){lang=langueActuelle;couche.dir=lang==='ar'?'rtl':'ltr'}
+  for(const a of registres.values())a.vu=false;
+  for(const o of objs()){
+   if(!actif(o))continue;
+   let a=registres.get(o);
+   if(!a||a.x!==o.x||a.z!==o.z||a.r!==o.r||a.large!==o.large||a.seul!==o.seul357){
+    const [w,d]=fieldSize(o);
+    a={o,x:o.x,z:o.z,r:o.r,large:o.large,seul:o.seul357,voisins:[],coins:[],y:groundY(o.x,o.z)};
+    for(const i of [-.5,.5])for(const j of [-.5,.5])a.coins.push(local(o,w*i,d*j));
+    registres.set(o,a);forme=true
+   }
+   a.vu=true;
+   const h=lire(o,ms);
+   if(a.n!==h.n||a.st!==o.stage||a.crop!==o.crop){
+    changer=true;a.n=h.n;a.st=o.stage;a.crop=o.crop
+   }
+   a.label=h.label;
+   prochain=Math.min(prochain,h.next)
+  }
+  for(const [o,a] of registres)if(!a.vu){registres.delete(o);forme=true}
+  if(!forme&&!changer)return;
+  if(forme){
+   const faits=[];
+   for(const a of registres.values()){
+    a.voisins.length=0;
+    for(const b of faits)if(!a.seul&&!b.seul&&contact357(a.o,b.o)>=0){a.voisins.push(b);b.voisins.push(a)}
+    faits.push(a)
+   }
+  }
+  // Aucun regroupement à travers une autre culture ou une parcelle déjà prête.
+  groupes=[];
+  for(const a of registres.values())a.pris=false;
+  for(const a of registres.values()){
+   if(a.pris)continue;
+   const parts=[a];a.pris=true;
+   for(const p of parts)for(const b of p.voisins){
+    if(!b.pris&&a.st===b.st&&a.crop===b.crop&&(a.n===b.n||a.o.end===b.o.end)){parts.push(b);b.pris=true}
+   }
+   let e=bulles.get(a.o);
+   if(!e){
+    const tag=document.createElement('span');tag.hidden=true;couche.appendChild(tag);
+    e={tag};bulles.set(a.o,e)
+   }
+   if(e.label!==a.label){
+    e.tag.textContent=e.label=a.label;
+    e.rx=20+Math.ceil(a.label.length*(/^(ja|ko|zh-)/.test(lang)?5.6:3.85))
+   }
+   e.parts=parts;e.actif=ms;groupes.push(e)
+  }
+  for(const [o,e] of bulles)if(e.actif!==ms){e.tag.remove();bulles.delete(o)}
+ }
+ const pv=new T.Matrix4(),prev=new T.Matrix4(),v=V(),places=[];
+ let vue=0,largeur=0,hauteur=0;
+ function placer(e,used,fp,W,H){
+  let gauche=Infinity,droite=-Infinity,haut=Infinity,bas=-Infinity;
+  for(const a of e.parts){
+   if(!actif(a.o))continue;
+   if(fp&&((a.x-pfWalker.x)**2+(a.z-pfWalker.z)**2>22*22))continue;
+   if(a.vue!==vue||a.etat!==a.st){
+    a.vue=vue;a.etat=a.st;a.visible=false;
+    const y=a.y+(a.st==='turned'?.32:1.04);
+    v.set(a.x,y,a.z).applyMatrix4(pv);
+    if(v.z>1||v.z< -1||!Number.isFinite(v.x+v.y))continue;
+    const centre=v.x;
+    let l=Infinity,r=-Infinity,t=-Infinity,b=Infinity;
+    for(const p of a.coins){
+     v.set(p.x,y,p.z).applyMatrix4(pv);if(v.z>1||v.z< -1)continue;
+     l=Math.min(l,v.x);r=Math.max(r,v.x);t=Math.max(t,v.y);b=Math.min(b,v.y)
+    }
+    if(l>1||r< -1||t< -1||b>1)continue;
+    a.visible=true;a.l=fp?centre:l;a.r=fp?centre:r;a.haut=(1-t)*H/2;a.bas=(1-b)*H/2
+   }
+   if(!a.visible)continue;
+   gauche=Math.min(gauche,a.l);droite=Math.max(droite,a.r);haut=Math.min(haut,a.haut);bas=Math.max(bas,a.bas)
+  }
+  if(!(bas>=0))return false;
+  const rx=e.rx,cx=Math.round(Math.max(rx+4,Math.min(W-rx-4,(2+gauche+droite)*W/4))),
+        top=Math.max(16,Math.min(H-16,Math.round(haut-15)));
+  const libre=(x,y)=>{
+   if(!place389(x,y,rx,12,true))return false;
+   for(const [i,j] of used)if(Math.abs(x-i)<rx+23&&Math.abs(y-j)<37)return false;
+   for(const q of places)if(Math.abs(x-q.x)<rx+q.rx&&Math.abs(y-q.y)<25)return false;
+   return true
+  };
+  let x=cx,y=top;
+  if(!libre(x,y)){
+   let ok=false;
+   for(const pas of [-1,-2,-3,1,-4,2,-5,3,-6,4,-7,5,-8,6,7,8]){
+    const ty=top+pas*26;if(ty<15||ty>H-15||ty>bas+16)continue;
+    if(libre(cx,ty)){y=ty;ok=true;break}
+   }
+   if(!ok)return false
+  }
+  if(e.x!==x||e.y!==y){e.tag.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';e.x=x;e.y=y}
+  places.push(e);return true
+ }
+ function frame(used){
+  const pause=mode||draft||paint||offline||loadingFarm||interiorState.on||v313W.focused||window.voisins338?.world||couche394()||presRoue340()||presMeule354();
+  if(pause){if(!couche.hidden)couche.hidden=true;prochain=0;return}
+  const ms=performance.now();
+  if(ms>=prochain||avant!==state){
+   avant=state;prochain=ms+140;
+   relever(ms)
+  }
+  if(couche.hidden)couche.hidden=false;
+  if(!groupes.length)return;
+  const c=pfRenderCamera(),fp=pfActive(),W=innerWidth,H=innerHeight;
+  pv.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);
+  if(!prev.equals(pv)||largeur!==W||hauteur!==H){vue++;prev.copy(pv);largeur=W;hauteur=H}
+  places.length=0;
+  for(const e of groupes){
+   const visible=placer(e,used,fp,W,H);
+   if(e.tag.hidden===visible)e.tag.hidden=!visible
+  }
+ }
+ return {mot,texte,frame,duree:o=>lire(o,performance.now()).n,
+  actualiser(){const ms=performance.now();prochain=ms+140;relever(ms)}}
+})();
+
 const roofH={barn:2.9,mill:5.72,oven:2.61,dairy:2.53,bee:1.04,orchard:1.96,hen:2.36,saw:2.45,cow:1.76,pit:1.06,field:.872,garage:2.1,horse:2.23};
 function atScreen(o,h){
  let pt=pfActive()?qProject(o,h):V(o.x,h,o.z).project(cam);return pt?[innerWidth*(pt.x+1)/2,innerHeight*(1-pt.y)/2]:[-900,-900]
@@ -24415,6 +24621,7 @@ function overlays(){
  }}
  for(let [o,dom] of signs)if(!seen.has(o)){dom.remove();signs.delete(o)}
  Terres382.afficher(used);
+ Champs405.frame(used);
 }
 function draftWarning(a,old){
  if(a.t==='pasture'){
@@ -27322,7 +27529,7 @@ function suggestion(){
  }
  if(o.stage==='grow'){
  if(ready>=0)return payday();
- return step('field','Pousse · '+wait(o),'leaf')
+ return step('field','Pousse · '+Champs405.texte(o),'leaf')
  }
  if(o.stage==='ripe'&&o.crop==='ble')return step('work:moisson','Récolter');
  if(o.stage==='ripe'&&pcSeeds[o.crop])return step('work:moisson','Récolter',o.crop);
@@ -58426,7 +58633,7 @@ function native328(o,options={}){
     const growth=st==='grow'||st==='turned';
     if(growth){
       const ratio=st==='grow'?progress(o):1-(o.end-now)/(rain()?48:15);
-      timer(stages[st],o.end-now,ratio);
+      timer(stages[st],Champs405.duree(o),ratio);widget.timer.champ405=Champs405.texte(o);
       stat(stages[st],percent(Math.floor(100*fraction(ratio,1))),'clock',ratio)
     }
     if(c&&!grass&&['grow','ripe'].includes(st)){
@@ -58447,10 +58654,10 @@ function native328(o,options={}){
       }
       if(seeds.length>5)row(field,'Tous les semis',seeds.length+' cultures','plant','field',task);
       if(!o.fert)row(field,'Fertiliser',stock('fumier')>=2?'2 fumier':'30 pièces','plant','work:fert',task||stock('fumier')<2&&coins<30,'',null,stock('fumier')<2&&coins<30);
-      else row(field,'Fertilité','Sol enrichi','plant')
+      else row(field,'Fertilité','✅ '+Champs405.mot(0),'plant')
     }else if(st==='grow'){
-      row(field,'Arrosage',o.watered?'Irrigué':'12 pièces','sun','waterfield',o.watered||coins<12,'',null,!o.watered&&coins<12);
-    }else if(st==='turned')row(field,'Séchage',timeFor(Math.max(0,Math.ceil(o.end-now))),'sun');
+      if(o.watered)row(field,'Arrosage','✅ '+Champs405.mot(1),'sun');else row(field,'Arrosage','12 pièces','sun','waterfield',coins<12,'',null,coins<12);
+    }else if(st==='turned')row(field,'Séchage',Champs405.texte(o),'sun');
     else if(st==='stubble')job('Labourer','labour','Préparer le sol');
     else if(st==='ripe'){
       if(grass)job('Faucher','fauche','Prairie');
@@ -58458,7 +58665,7 @@ function native328(o,options={}){
       if(c==='mais')job('Ensiler','ensile','Vers le silo')
     }else if(st==='straw'){
       job('Presser','paille',bundlePlan('paille',o).count+' bottes');
-      job('Enfouir','broie','Sol enrichi')
+      job('Enfouir','broie','')
     }else if(st==='cut'||st==='dry'){
       if(st==='cut')job('Faner','fane','Foin');
       job('Andainer','rake',st==='dry'?'Herbe sèche':'Enrubannage');
@@ -58473,7 +58680,7 @@ function native328(o,options={}){
     row(manage,'Matériel',S.tractor?'Gérer':'Tracteur','tractor','motor');
     if(!o.large)row(manage,'Agrandir','Gratuit','upgrade','widen',task);
     if(!o.large)manage.at(-1).widen342=true;
-    row(manage,'Sol',o.fert?'Enrichi':'Ordinaire','plant');
+    row(manage,'Sol',o.fert?'✅ '+Champs405.mot(0):'Ordinaire','plant');
     if(o.previous)row(manage,'Culture précédente',label(o.previous),'wheat')
   }else if(animalType){
     const [name,costHead,product]=animalType,max=places355(o);
@@ -60179,7 +60386,7 @@ ${cssAppui388}
   for(const a of all('.arrow'))a.hidden=!hasNav;
   q('.still').src!==url(key)&&(q('.still').src=url(key));
   const price=q('.turnHint'),when=view.timer;
-  const time=when?clock(when.seconds):null;
+  const time=when?(when.champ405||clock(when.seconds)):null;
   const text=time||fmt(view.coins);
   price.hidden=!time&&(view.coins==null||(!manage338&&view.type!=='foire334'));
   put(price,img(when?'clock':'coin')+esc(text),(when?'t':'m')+text);
@@ -60271,7 +60478,7 @@ ${cssAppui388}
    if(focus?.startsWith('row')&&!reset)area.querySelector('[data-a="'+focus+'"]')?.focus({preventScroll:true});
    content.scrollTop=reset?0:position
   }else if(reset)content.scrollTop=0
-  if(v.timer)put(area.querySelector('.timer388'),row({label:v.timer.label,value:clock(v.timer.seconds),ratio:v.timer.ratio,icon:'clock'}))
+  if(v.timer)put(area.querySelector('.timer388'),row({label:v.timer.label,value:v.timer.champ405||clock(v.timer.seconds),ratio:v.timer.ratio,icon:'clock'}))
  }
  // Les anciennes fiches peuvent fournir à la fois « Prime » et « Prime / récolte ».
  function gains388(v){
@@ -70178,6 +70385,7 @@ window.Ferme344=(()=>{
  const node=(name,clazz)=>{const a=document.createElement(name);a.className=clazz;return a};
  const img=(url)=>'<img draggable="false" alt="" src="'+url+'">';
  function picture(code){
+  if(code==='okChamp405')return '<svg viewBox="0 0 42 42" aria-hidden="true"><path d="M7 21l9 9 19-20" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#14631d" stroke-width="11"/><path d="M7 20l9 9 19-20" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#69d632" stroke-width="8"/><path d="M6 18l10 9 18-20" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#bdfa78" stroke-width="2"/></svg>';
   const k=code.replace(/^(crop|good):/,'');
   const alias={water:'eau',fert:'fumier',harvest:'wheat',herbe:'leaf',clock:'watch',box:'crate'};
   const key=alias[k]||k;
@@ -70223,7 +70431,16 @@ clearTimeout(noticeTimer);
    if(b.dataset.badge===a.badge)return;
    b.dataset.badge=a.badge;
    const show=cost?wallet(+a.badge):a.badge;
-   if(cost||a.pic==='gem359'&&/^\d+ 💎$/.test(show))badge.innerHTML=tarifTexte392(show);
+   if(a.temps405){
+    const blocs=show.match(/\d+\s*[^\d\s]+|[٠-٩]+\s*[^٠-٩\s]+/gu)||[show];
+    const long=blocs.length>2||show.length>9;
+    b.classList.toggle('long405',long);
+    const lignes=long?[blocs.slice(0,-1).join(' '),blocs.at(-1)]:[show];
+    badge.textContent=lignes.join('\n');
+    ctx.font='900 100px PassS1Game,V323Fredoka,Prairie,sans-serif';
+    const largeur=Math.max(...lignes.map(l=>ctx.measureText(l).width));
+    badge.style.fontSize=Math.min(unit*.174,100*(unit-8)/Math.max(1,largeur))+'px'
+   }else if(cost||a.pic==='gem359'&&/^\d+ 💎$/.test(show))badge.innerHTML=tarifTexte392(show);
    else badge.textContent=show;
    if(cost){const c=node('i','ico344');c.innerHTML=picture('coin');badge.append(c)}
    b.setAttribute('aria-label',a.label+(a.badge?' · '+a.badge+(cost?' pièces':''):''));
@@ -70231,6 +70448,8 @@ clearTimeout(noticeTimer);
  function cell(a,key){
    const b=node('button','cell344'),caption=node('span','txt344'),art=node('i','pic344'),badge=node('span','num344');
    b.type='button';b.dataset.do=key;b.dataset.icon=a.pic;
+   if(a.temps405||a.pic==='okChamp405'){b.translate=false;b.dir=window.IF404?.lang==='ar'?'rtl':'ltr'}
+   if(a.temps405)b.classList.add('temps405');
    art.innerHTML=picture(a.pic);caption.textContent=a.label;
    b.append(art,caption,badge);setBadge(b,a);
    return b
@@ -70330,7 +70549,16 @@ clearTimeout(noticeTimer);
   if(!target)return;
   const now=performance.now();
   if(mode||paint||draft||selected!==target&&target!==temp||v312Sel||v312Move.on||V327.current()?.visible||window.voisins338?.world){hide();return}
-  position345();if(now<slot)return;slot=now+240;render()
+  position345();
+  if(target.t==='field'&&!target.site){
+   const i=buttons.findIndex(a=>a.temps405);
+   if(i>=0&&target.stage!=='grow'&&target.stage!=='turned')slot=0;
+   else if(i>=0){
+    const a=buttons[i],texte=Champs405.texte(target);
+    if(a.badge!==texte&&keys.children[i]){a.badge=texte;setBadge(keys.children[i],a)}
+   }
+  }
+  if(now<slot)return;slot=now+240;render()
  }
  function dismiss(){
   if(!target)return;
@@ -70607,7 +70835,7 @@ clearTimeout(noticeTimer);
    for(const b of l){b.loop=null;grow(b,k);state.jobs++;refresh(b)}
    window.Village356?.compter('semer',l.length);
    Jus350.hit('sow',o);save();ui();
-   sonPulse('light');feedback((l.length>1?l.length+' parcelles semées':'Semis')+' · '+label+' · '+wait(o),'crop:'+k)
+   sonPulse('light');feedback((l.length>1?l.length+' parcelles semées':'Semis')+' · '+label+' · '+Champs405.texte(o),'crop:'+k)
   }
   // À la main, Léo passe d’une parcelle à l’autre sans rentrer entre deux.
   let file357=[];
@@ -70640,40 +70868,39 @@ clearTimeout(noticeTimer);
     window.Tracteur354.work(code,o);return
    }
    if(!pret344(o,st))return;
-   if(code==='fert'&&o.fert)return feedback('Sol déjà enrichi','fert');
+   if(code==='fert'&&o.fert)return feedback(Champs405.mot(2),'okChamp405');
    if(code==='fert'){selected=o;start(code);if(state.task)feedback(nom+' · en cours',pic);return}
    lancer357(o,code,nom,pic)
   },badge);
   const taille357=bloc357(o).length,portee357=()=>act(seule357?'Parcelle':'Tout','meadow',()=>{seule357=!seule357;last='';render();feedback(seule357?'Une seule parcelle':'Tout le champ · '+taille357+' parcelles','meadow')},'×'+(seule357?1:taille357));
   const avec357=l=>taille357>1?[...l.slice(0,2),portee357()]:l;
-  const durer=()=>act('Temps','clock',()=>feedback((st==='turned'?'Séchage':'Récolte')+' · '+wait(o),'clock'),wait(o));
+  const durer=()=>({...act(Champs405.mot(4),'clock',()=>feedback(Champs405.mot(4)+' · '+Champs405.texte(o),'clock'),Champs405.texte(o)),temps405:true});
   const prev=()=>fieldYield(o,main344()?'manual':preferred('moisson'));
-  const rendement=()=>act('Rendement','crop:'+k,()=>feedback(cultures[k][0]+' · '+prev()+' unités prévues','crop:'+k),'×'+prev());
   const materiel=()=>act('Matériel','tractor',()=>{selected=o;command('motor')});
   if(o.bales)return avec357([job(pfActive()&&main344()?'Prendre':'Ramasser','pickup',o.bales.kind,n357>1?'×'+n357:'+'+o.bales.count),materiel()]);
   if(st==='bare')return avec357([
-   o.fert?act('Enrichi','fert',()=>feedback('+4 à la récolte','fert'),'+4'):job('Fertiliser','fert','fert'),
+   o.fert?act(Champs405.mot(0),'okChamp405',()=>feedback(Champs405.mot(2),'okChamp405')):job('Fertiliser','fert','fert'),
   ]);
   const vite359=()=>act('Accélérer','gem359',()=>{if(!objs().includes(o)||o.stage!==st)return;const m=accelererChamp359(o);if(m)feedback(m,'gem359')},prix359(resteChamp359(o)));
    const suite359=l=>taille357>1?[...l,portee357()]:l;
    if(st==='grow')return suite359([
-   act(o.watered?'Arrosé':'Arroser','water',()=>{
+   act(o.watered?Champs405.mot(1):'Arroser',o.watered?'okChamp405':'water',()=>{
     if(!objs().includes(o)||o.stage!=='grow'||o.site||draft||paint||mode)return;
-    if(o.watered)return feedback('Parcelle déjà arrosée','water');
+    if(o.watered)return feedback(Champs405.mot(3),'okChamp405');
     if(state.time>=o.end)return feedback('La récolte est prête','harvest');
     if(state.money<12)return feedback(manque344(12),'water');
     const l=cibles357(o,b=>b.stage==='grow'&&!b.watered&&state.time<b.end&&b!==o);
     selected=o;command('waterfield');
     for(const b of l){if(state.money<12)break;selected=b;command('waterfield')}
     selected=o;
-    if(o.watered)feedback('Parcelle arrosée · '+wait(o),'water')
-   },o.watered?'+2':String(12*Math.max(1,cibles357(o,b=>b.stage==='grow'&&!b.watered).length))),durer(),vite359()
+    if(o.watered){Champs405.actualiser();feedback(Champs405.mot(3),'okChamp405')}
+   },o.watered?'':String(12*Math.max(1,cibles357(o,b=>b.stage==='grow'&&!b.watered).length))),durer(),vite359()
   ]);
   if(st==='ripe')return avec357([
    herbe?job('Faucher','fauche','foin'):job('Récolter','moisson','harvest',n357>1?'×'+n357:'+'+prev()),
-   k==='mais'?job('Ensiler','ensile','ensilage'):rendement()
+   ...(k==='mais'?[job('Ensiler','ensile','ensilage')]:[])
   ]);
-  if(st==='straw')return avec357([job('Presser','paille','paille',n357>1?'×'+n357:'+'+bundlePlan('paille',o).count),job('Enfouir','broie','fert','+4')]);
+  if(st==='straw')return avec357([job('Presser','paille','paille',n357>1?'×'+n357:'+'+bundlePlan('paille',o).count),job('Enfouir','broie','fert','')]);
   if(st==='stubble')return avec357([job('Labourer','labour','tools'),materiel()]);
   if(st==='turned')return suite359([durer(),vite359(),materiel()].slice(0,taille357>1?2:3));
   if(st==='cut')return avec357([job('Faner','fane','foin'),job('Andainer','rake','balle'),job('Ensiler','ensile','ensilage')]);
