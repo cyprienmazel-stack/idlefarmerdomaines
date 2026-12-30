@@ -33981,8 +33981,16 @@ function pfTactile405(e){
 }
 for(const type of ['touchstart','touchend','touchcancel'])
  window.addEventListener(type,pfTactile405,{capture:true,passive:true});
+// WebKit peut signaler une sortie lors du transfert de capture au parent.
+// Le type mémorisé à l'appui reste fiable même si l'événement de capture l'omet.
+function pfTouch405(e){
+ return e.pointerType==='touch'||pfSlots405.some(k=>{
+  const p=pfWalker[k];return p&&p.id===e.pointerId&&p.type==='touch'
+ })
+}
 function pfEnd405(e){
  const f=pfWalker,id=e.pointerId;
+ if((e.type==='pointerout'||e.type==='pointerleave'||e.type==='lostpointercapture')&&pfTouch405(e))return;
  if(f.stick?.id===id)pfStopPad('stick');
  if(f.aim?.id===id)pfStopPad('aim');
  const drag=f.look;
@@ -34008,8 +34016,9 @@ window.addEventListener('pointerleave',e=>{
 window.addEventListener('pointermove',e=>{
  const f=pfWalker,id=e.pointerId;
  if(f.stick?.id!==id&&f.aim?.id!==id&&f.look?.id!==id)return;
- if(e.clientX<0||e.clientY<0||e.clientX>=innerWidth||e.clientY>=innerHeight||
-   (e.pointerType==='mouse'&&e.buttons===0)||pfBlocked()){
+ const outside=e.clientX<0||e.clientY<0||e.clientX>=innerWidth||e.clientY>=innerHeight;
+ // Au doigt, pfHandleStick borne déjà la course du bouton au rayon du pad.
+ if((outside&&!pfTouch405(e))||(e.pointerType==='mouse'&&e.buttons===0)||pfBlocked()){
   pfEnd405(e);return
  }
  // Le glissement reste suivi hors de la zone même si setPointerCapture a échoué.
