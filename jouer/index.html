@@ -74509,4 +74509,86 @@ html:not(:lang(fr)) body :is(#panel,#welcome404,#compte402,#hud,#qWelcome,#charg
 html:not(:lang(fr)) body #v323 .ciel386 .tuile386 .mot386{width:max-content!important;white-space:nowrap!important;overflow-wrap:normal!important;letter-spacing:-.03em;transform:translate(-50%,-50%) scaleX(var(--s404,.92))!important}
 html[dir=rtl] :is(.qLogo,.marque380,.ciel386,.v323-hud){direction:ltr}
 html[dir=rtl] #v323 .ciel386 .tuile386 .mot386{direction:rtl}
-</style></body></html>
+</style><script>
+(() => {
+  'use strict';
+
+  // Version web officielle uniquement
+  if (location.hostname !== 'idlefarmer.fr' ||
+      window.webkit?.messageHandlers ||
+      navigator.userAgent.includes('IdleFarmerDesktop/1.0') ||
+      window.CrazyGames ||
+      document.querySelector('script[src*="sdk.crazygames.com/"]')) return;
+
+  // Identifiant anonyme indépendant des sauvegardes
+  const key = 'idlefarmer.webstats.id';
+  let id;
+
+  try {
+    id = localStorage.getItem(key);
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem(key, id);
+    }
+  } catch { return; }
+
+  async function ping(launch) {
+    try {
+      if (navigator.onLine === false) return;
+
+      await fetch('https://mlbjxmyogvpiyjefkpox.supabase.co/rest/v1/rpc/idlefarmer_web_ping', {
+        method: 'POST',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        headers: {
+          'apikey': 'sb_publishable_bDa6gzzA7pyTbV5bucPLjw_90fmiVrg',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          p_device: id,
+          p_launch: launch,
+          p_seconds: launch ? 0 : 60
+        })
+      });
+    } catch {}
+  }
+
+  // Compter uniquement le temps passé avec l'onglet visible
+  let timer = null, start, remaining = 60000;
+
+  function pause() {
+    if (timer === null) return;
+    clearTimeout(timer);
+    timer = null;
+    remaining = Math.max(0, remaining - (performance.now() - start));
+  }
+
+  function resume() {
+    if (timer !== null || document.visibilityState !== 'visible') return;
+
+    start = performance.now();
+
+    timer = setTimeout(() => {
+      if (document.visibilityState !== 'visible') return pause();
+
+      timer = null;
+      remaining = 60000;
+      ping(false);
+      resume();
+    }, Math.ceil(remaining));
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') resume();
+    else pause();
+  });
+
+  window.addEventListener('pagehide', pause);
+  window.addEventListener('pageshow', resume);
+
+  // Lancement du jeu
+  ping(true);
+  resume();
+})();
+</script>
+</body></html>
