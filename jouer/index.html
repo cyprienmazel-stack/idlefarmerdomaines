@@ -74522,17 +74522,37 @@ html[dir=rtl] #v323 .ciel386 .tuile386 .mot386{direction:rtl}
 
   // Identifiant anonyme indépendant des sauvegardes
   const key = 'idlefarmer.webstats.id';
-  let id;
+  const createdKey = 'idlefarmer.webstats.created';
+  const optoutKey = 'idlefarmer.webstats.optout';
+  const maxAge = 395 * 24 * 60 * 60 * 1000;
 
-  try {
-    id = localStorage.getItem(key);
-    if (!id) {
-      id = crypto.randomUUID();
-      localStorage.setItem(key, id);
+  function getDeviceId() {
+    try {
+      // Respect du choix de désactivation
+      if (localStorage.getItem(optoutKey) === '1') return null;
+
+      let id = localStorage.getItem(key);
+      const created = Number(localStorage.getItem(createdKey));
+      const now = Date.now();
+
+      // Renouvellement au plus tard tous les 395 jours
+      if (!id || !Number.isFinite(created) || created <= 0 ||
+          created > now || now - created >= maxAge) {
+        id = crypto.randomUUID();
+        localStorage.setItem(key, id);
+        localStorage.setItem(createdKey, String(now));
+      }
+
+      return id;
+    } catch {
+      return null;
     }
-  } catch { return; }
+  }
 
-  async function ping(launch) {
+  const initialId = getDeviceId();
+  if (!initialId) return;
+
+  async function ping(launch, id) {
     try {
       if (navigator.onLine === false) return;
 
@@ -74566,6 +74586,10 @@ html[dir=rtl] #v323 .ciel386 .tuile386 .mot386{direction:rtl}
   function resume() {
     if (timer !== null || document.visibilityState !== 'visible') return;
 
+    try {
+      if (localStorage.getItem(optoutKey) === '1') return;
+    } catch { return; }
+
     start = performance.now();
 
     timer = setTimeout(() => {
@@ -74573,7 +74597,12 @@ html[dir=rtl] #v323 .ciel386 .tuile386 .mot386{direction:rtl}
 
       timer = null;
       remaining = 60000;
-      ping(false);
+
+      // Vérifier la désactivation et l'expiration avant chaque envoi
+      const id = getDeviceId();
+      if (!id) return;
+
+      ping(false, id);
       resume();
     }, Math.ceil(remaining));
   }
@@ -74587,7 +74616,7 @@ html[dir=rtl] #v323 .ciel386 .tuile386 .mot386{direction:rtl}
   window.addEventListener('pageshow', resume);
 
   // Lancement du jeu
-  ping(true);
+  ping(true, initialId);
   resume();
 })();
 </script>
