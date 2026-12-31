@@ -37,7 +37,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px 16px 32p
 <li><strong>Contact / Deletion:</strong> for questions or data deletion requests, email <a href="mailto:idletimber@gmail.com">idletimber@gmail.com</a>.</li>
 </ul></section>
 </main>
-<footer>© 2026 Idle Farmer : Domaines</footer><script>
+<footer>© 2026 Idle Farmer : Domaines · <a href="./mentions-legales.html">Mentions légales</a></footer><script>
 function statsOff(){try{return localStorage.getItem('idlefarmer.webstats.optout')==='1'}catch(e){return false}}
 function statsRender(){var off=statsOff();var f=document.getElementById('statsfr'),e=document.getElementById('statsen');if(f)f.textContent=off?'Tu as refusé d\u2019être compté sur ce navigateur.':'Tu peux refuser d\u2019être compté :';if(e)e.textContent=off?'You opted out on this browser.':'You can opt out:';var bs=document.querySelectorAll('.statsbtn');for(var i=0;i<bs.length;i++){bs[i].textContent=i===0?(off?'Accepter à nouveau':'Ne pas me compter'):(off?'Opt back in':'Do not count me')}}
 function statsToggle(){try{if(statsOff()){localStorage.removeItem('idlefarmer.webstats.optout')}else{localStorage.setItem('idlefarmer.webstats.optout','1');localStorage.removeItem('idlefarmer.webstats.id');localStorage.removeItem('idlefarmer.webstats.created')}}catch(e){}statsRender()}
